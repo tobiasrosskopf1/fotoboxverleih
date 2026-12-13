@@ -86,6 +86,7 @@ for slug,(label,title,desc) in pages.items():
 {body}
 </main>
 <footer><div class="wrap"><div><strong>{brand}</strong>{contact}
+<div class="chat"><a href="https://wa.me/{business['telephone'].lstrip('+')}" rel="noreferrer"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3.5 17A10 10 0 1 1 7 20.6L2 22z"/><path fill="currentColor" stroke="none" d="M8 6.5q1-.3 1.4.5l1 2.4q.2.5-.9 1.6 1.2 2.5 3.8 3.4l1.2-1.4q.3-.3.8 0l2.4 1.2q.4 2.4-2.5 3-3.1 0-6.3-3.3T7 7.3z"/></svg>Schreib mir auf WhatsApp</a></div>
 <a class="instagram" href="https://www.instagram.com/paparossi_photobooth/" aria-label="Auf Instagram folgen – @paparossi_photobooth">
   <span class="ig-icon"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
     <rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6.3" r="1.25" fill="currentColor" stroke="none"/>
