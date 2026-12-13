@@ -1,0 +1,59 @@
+"""Run python3 _src/build.py in the repository root before committing."""
+from pathlib import Path
+import json
+from html import escape
+
+base='https://www.fotoboxverleih-rosskopf.de/'
+brand='Fotoboxverleih Roßkopf'
+pages={
+'index':('Startseite','Fotobox, Fotospiegel & Gästebücher aus Titting','Miete deine Fotobox ab 179 € in Titting, Eichstätt, Beilngries und Greding. Vergleiche Preise für Fotospiegel, Gästebücher und Zubehör.'),
+'leistungen':('Fotobox','Fotobox mieten in Titting, Beilngries & Greding','Vergleiche Digitalpaket, Klassik mit Sofortdruck und Komplettpaket mit Druckflatrate. Ab 179 € inklusive Auf- und Abbau und Online-Galerie.'),
+'fotospiegel-mieten':('Fotospiegel','Fotospiegel mieten in Eichstätt und Umgebung','Miete den interaktiven Fotospiegel für 229 € zzgl. Fahrtkosten. So unterscheidet er sich von der Fotobox und so fragst du deinen Termin an.'),
+'audio-gaestebuch-mieten':('Gästebücher','Audio-Gästebuch oder Video-Gästebuch mieten','Retro-Telefon für Sprachnachrichten für 40 € oder Audio-/Video-Gästebuch für 59 € mit Fotobox und 89 € einzeln. Verleih ab Titting.'),
+'fotobox-extras':('Zubehör','Fotobox-Zubehör und Candy Bar mieten','Preise und Fotos für Candy Bar, Hintergründe, Fotoaufgaben, Neonschilder und Sofortbildkamera. Wähle dein Drucklayout aus der PDF-Übersicht.'),
+'persoenliches':('Persönliches','Tobias Roßkopf aus Titting','Wer bringt die Fotobox zu deiner Feier? Ich bin Tobias und kümmere mich von der Planung bis zum Abbau persönlich um deine Fotobox.'),
+'kontakt':('Kontakt','Wunschtermin anfragen','Frag Tobias nach einem freien Termin für Fotobox, Fotospiegel, Gästebuch oder Zubehör. Per Formular, Telefon oder E-Mail.'),
+'fotobox-eichstaett':('Fotobox','Fotobox mieten in Eichstätt ab 179 €','Plane deine Feier in Eichstätt mit konkreten Fahrtkosten, Platzbedarf, Druckformaten und Tipps zum Aufbau für private Feiern und Firmenveranstaltungen.'),
+'rechtliches':('Rechtliches','Impressum, Datenschutz und AGB','Anbieterinformationen, Datenschutzerklärung und Mietbedingungen für den Fotoboxverleih von Tobias Roßkopf in Titting.'),
+'404':('','Seite nicht gefunden','Zurück zum Fotoboxverleih Roßkopf.')}
+contact='<a href="mailto:info@fotoboxverleih-rosskopf.de">info@fotoboxverleih-rosskopf.de</a><a href="tel:+4915228494252">+49 1522 8494252</a>'
+business={'@type':'LocalBusiness','@id':base+'#verleih','name':brand,'url':base,'telephone':'+4915228494252','email':'info@fotoboxverleih-rosskopf.de','image':base+'header-produkte.webp','address':{'@type':'PostalAddress','streetAddress':'Dr.-Kurz-Platz 5','postalCode':'85135','addressLocality':'Titting','addressCountry':'DE'},'areaServed':['Titting','Eichstätt','Beilngries','Greding','Kinding','Kipfenberg','Denkendorf']}
+offers={'leistungen':[('Digitalpaket',179),('Klassik',299),('Komplettpaket',449)],'fotospiegel-mieten':[('Fotospiegel',229)],'audio-gaestebuch-mieten':[('Audio-Gästebuch',40),('Audio-/Video-Gästebuch mit Fotobox',59),('Audio-/Video-Gästebuch einzeln',89)],'fotobox-extras':[('Candy Bar einzeln',69),('Candy Bar mit Fotobox oder Audio-Gästebuch',45)]}
+urls=[]
+for slug,(label,title,desc) in pages.items():
+    url=base+('' if slug=='index' else slug+'.html')
+    meta='<meta name="robots" content="noindex">'
+    if slug!='404':
+        urls.append(url)
+        meta=f'<link rel="canonical" href="{url}"><meta property="og:url" content="{url}">'
+    title=escape(title+' | '+brand)
+    nav=''.join('<a '+('aria-current="page" ' if key==slug else 'class="active" ' if name==label else '')+f'href="{key}.html">{name}</a>' for key,(name,*_) in list(pages.items())[:7])
+    schema={'@context':'https://schema.org','@graph':[business,{'@type':'WebPage','url':url,'name':pages[slug][1],'about':{'@id':business['@id']}}]}
+    schema['@graph'] += [{'@type':'Service','name':name,'provider':{'@id':business['@id']},'offers':{'@type':'Offer','price':price,'priceCurrency':'EUR','url':url}} for name,price in offers.get(slug,[])]
+    body=Path('_src/'+slug+'.html').read_text().replace('{{contact}}',contact)
+    root='<base href="/">' if slug=='404' else ''
+    Path(slug+'.html').write_text(f'''<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8">{root}<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title><meta name="description" content="{desc}">
+{meta}<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
+<meta property="og:image" content="{base}header-produkte.webp"><meta property="og:type" content="website">
+<link rel="icon" href="kamera.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css"><script defer src="site.js"></script>
+<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
+</head><body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html" aria-label="{brand} – Startseite"><img src="kamera.svg" width="72" height="57" alt=""><span>Fotoboxverleih<strong>Rosskopf</strong></span></a>
+<button id="menu" aria-expanded="false" aria-controls="links">Menü</button>
+<nav id="links" aria-label="Hauptnavigation">{nav}</nav>
+<a class="btn appointment" href="kontakt.html#contactForm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="17" rx="2"/><path d="M7 2v6m10-6v6M2 11h20"/></svg>Wunschtermin anfragen</a>
+</div></header>
+<main id="inhalt" class="{slug}">
+{body}
+</main>
+<footer><div class="wrap"><div><strong>{brand}</strong>{contact}<a href="https://www.instagram.com/paparossi_photobooth/">Instagram</a></div>
+<div>{nav}</div><div><a href="fotobox-eichstaett.html">Fotobox in Eichstätt</a><a href="rechtliches.html#impressum">Impressum</a><a href="rechtliches.html#datenschutz">Datenschutz</a><a href="rechtliches.html#agb">Mietbedingungen</a></div>
+<small>Fahrtkosten ab Titting-Altdorf 0,40 €/km. Gemäß § 19 UStG wird keine Umsatzsteuer ausgewiesen.</small></div></footer>
+</body></html>''')
+Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')
