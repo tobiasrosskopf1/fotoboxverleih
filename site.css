@@ -163,27 +163,17 @@ fieldset select{margin-bottom:1em}
 .places a{background:var(--gold);color:white;text-decoration:none}
 .places a:hover{background:#634313}
 .package-select{grid-column:1/-1}
-.collage{display:grid;grid-template-columns:1.65fr 1fr;align-items:center;color:white;background:#24231f;overflow:hidden;border-radius:10px}
-.collage>div{padding:clamp(24px,2.7vw,52px)}
-.collage h2{font-size:clamp(28px,2.1vw,40px)}
-.collage p{color:#f3eee6;font-size:.96em}
-.collage a,.collage small{color:#efd299}
-.collage a:hover{color:white}
 .mirror{max-width:1350px;grid-template-columns:1.1fr .9fr}
 .mirror figcaption{font-size:.8em}
 .duo article{display:flex;flex-direction:column;align-items:start}
 .duo article>p:last-of-type{margin-top:auto}
-.duo article>img,.phone-detail{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:1.5em}
-.phone-detail{overflow:hidden;position:relative}
-.phone-detail img{position:absolute;width:325%;height:auto;max-width:none;left:-184%;top:-128%}
+.duo article>img{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:1.5em}
 #requisiten img{max-height:460px}
 #requisiten small{margin-bottom:1em}
 @media(min-width:901px){
   .index .memories{grid-template-columns:1.1fr 1fr}
 }
 @media(max-width:1100px){
-  .collage{grid-template-columns:1fr}
-  .collage>div{max-width:800px}
   .steps{display:grid;grid-template-columns:1fr 1fr;gap:2em;text-align:left}
   .steps li{position:relative;padding-left:3.75em}
   .steps li:before{position:absolute;left:0;top:0}
@@ -205,15 +195,51 @@ fieldset select{margin-bottom:1em}
 
 .memories .prints{width:93%;margin-inline:auto}
 #spiegelpakete .print-mode{margin-bottom:1em}
-@media(min-width:701px){
-  .box-intro .wrap{padding-block:clamp(72px,7vw,144px);text-align:center}
-  .box-intro .wrap>*{margin-inline:auto}
-  .box-intro small{max-width:none;color:#543716}
-  .box-intro h1{font-size:clamp(44px,4.8vw,88px)}
-  .box-intro p{color:#191919}
-  .box-intro img{width:100%;height:100%;object-position:center 64%;opacity:.48;mask-image:linear-gradient(90deg,black,#0007 33% 67%,black)}
+
+/* Fotobox */
+.box-intro .wrap{padding-block:clamp(54px,6.6vw,124px)}
+.box-intro h1{max-width:15ch}
+.box-intro p{max-width:40ch}
+.box-intro img{object-position:center 55%;width:auto;mask-image:linear-gradient(90deg,transparent,#000a 22%,black 60%);opacity:.77}
+.booking{display:grid;grid-template-columns:2fr 3fr;gap:7%;align-items:start}
+.booking details:last-child{border-bottom:1px solid var(--line)}
+.booking details p{margin-bottom:0}
+.booking summary{display:flex;align-items:center;justify-content:space-between;gap:1em;list-style:none}
+.booking summary::-webkit-details-marker{display:none}
+.booking summary:after{content:"+";font-size:1.55em;line-height:1;color:var(--gold)}
+.booking details[open] summary:after{content:"−"}
+@media(min-width:901px){
+  .collage{grid-template-columns:1.2fr 1fr}
 }
-@media(max-width:700px){
-  .box-intro .wrap{padding-block:36px 54vw}
-  .box-intro img{opacity:.78;mask-image:linear-gradient(transparent,#0003 25%,black 52%)}
+@media(max-width:1000px){
+  .booking{grid-template-columns:1fr;gap:2.5em}
 }
+@media(max-width:1050px){
+  .box-intro img{mask-image:linear-gradient(90deg,transparent,#0003 29%,black 76%)}
+}
+@media(max-width:800px){
+  .box-intro .wrap{padding-block:34px 57vw}
+  .box-intro img{width:100%;mask-image:linear-gradient(transparent,#0003 23%,black 53%)}
+  .box-intro h1{max-width:19ch}
+}
+
+/* Instagram */
+footer .instagram{display:inline-flex;align-items:center;gap:.85em;margin-top:1.2em;padding:.75em 1em .75em .75em;border-radius:12px;border:1px solid #635542;background:#282622;color:#fff9ef;font-size:clamp(14px,1vw,17px);max-width:100%;line-height:1.45}
+.instagram b{display:block;font-size:1.08em}
+.instagram b+span{color:#e2c89f}
+.ig-icon{display:grid;place-items:center;flex:none;width:3.1em;height:3.1em;color:#251b12;border-radius:28%;background:#dfbf83;position:relative;isolation:isolate}
+.ig-icon:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(circle at 23% 105%,#ffd465 4%,#f77932 26%,#df266e 51%,#a330ad 72%,#6357da 99%);opacity:0}
+.ig-arrow{margin-left:.5em;flex:none;color:#dfbf83}
+.instagram:is(:hover,:focus-visible,:active){text-decoration:none;border-color:#ef8aaa;background:#34232e}
+.instagram:is(:hover,:focus-visible,:active) .ig-icon{color:white;transform:rotate(-6deg)}
+.instagram:is(:hover,:focus-visible,:active) .ig-icon:before{opacity:1}
+.instagram:is(:hover,:focus-visible,:active) b+span{color:#ffaec7}
+.instagram:is(:hover,:focus-visible,:active) .ig-arrow{transform:translate(2px,-2px);color:#ffaec7}
+@media(prefers-reduced-motion:no-preference){
+  .instagram,.ig-icon,.ig-icon:before,.ig-arrow,.instagram b+span{transition:color .22s,background-color .22s,border-color .22s,opacity .22s,transform .22s}
+}
+@media(prefers-reduced-motion:reduce){
+  .instagram:is(:hover,:focus-visible,:active) :is(.ig-icon,.ig-arrow){transform:none}
+}
+@media(hover:none){.ig-icon:before{opacity:1}.ig-icon{color:white}}
+@media(max-width:355px){.ig-arrow{display:none}}

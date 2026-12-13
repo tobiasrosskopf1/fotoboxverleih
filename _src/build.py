@@ -1,6 +1,7 @@
 """Run python3 _src/build.py in the repository root before committing."""
 from pathlib import Path
 import json
+from hashlib import sha256
 from html import escape
 
 base='https://www.fotoboxverleih-rosskopf.de/'
@@ -25,6 +26,9 @@ business.update(logo=base+'kamera.svg',sameAs=['https://www.instagram.com/paparo
 towns='Titting · Eichstätt · Beilngries · Greding · Ingolstadt und Umgebung'
 sections={'contact':contact, 'towns':towns, 'plans':Path('_src/pakete.html').read_text(),
           'region':Path('_src/region.html').read_text()}
+css_version=sha256(Path('site.css').read_bytes()).hexdigest()[:10]
+share_images={'leistungen':'fotoboxen-1450.webp','audio-gaestebuch-mieten':'video-gaestebuch.webp',
+              'fotospiegel-mieten':'fotospiegel-studio.webp'}
 urls=[]
 for slug,(label,title,desc) in pages.items():
     url=base+('' if slug=='index' else slug+'.html')
@@ -49,9 +53,9 @@ for slug,(label,title,desc) in pages.items():
 <meta charset="utf-8">{root}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 {meta}<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta property="og:image" content="{base}header-produkte.webp"><meta property="og:type" content="website">
+<meta property="og:image" content="{base}{share_images.get(slug,'header-produkte.webp')}"><meta property="og:type" content="website">
 <link rel="icon" href="kamera.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css"><script defer src="site.js"></script>
+<link rel="stylesheet" href="site.css?v={css_version}"><script defer src="site.js"></script>
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
 </head><body>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -64,7 +68,14 @@ for slug,(label,title,desc) in pages.items():
 <main id="inhalt" class="{slug}">
 {body}
 </main>
-<footer><div class="wrap"><div><strong>{brand}</strong>{contact}<a href="https://www.instagram.com/paparossi_photobooth/">Instagram</a></div>
+<footer><div class="wrap"><div><strong>{brand}</strong>{contact}
+<a class="instagram" href="https://www.instagram.com/paparossi_photobooth/" aria-label="Auf Instagram folgen – @paparossi_photobooth">
+  <span class="ig-icon"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6.3" r="1.25" fill="currentColor" stroke="none"/>
+  </svg></span>
+  <span><b>Auf Instagram folgen</b><span>@paparossi_photobooth</span></span>
+  <svg class="ig-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a></div>
 <div>{nav}</div><div><a href="rechtliches.html#impressum">Impressum</a><a href="rechtliches.html#datenschutz">Datenschutz</a><a href="rechtliches.html#agb">Mietbedingungen</a></div>
 <small>Fahrtkosten ab Titting-Altdorf 0,40 €/km. Gemäß § 19 UStG wird keine Umsatzsteuer ausgewiesen.</small></div></footer>
 </body></html>''')
