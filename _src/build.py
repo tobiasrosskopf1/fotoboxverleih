@@ -27,7 +27,7 @@ towns='Titting · Eichstätt · Beilngries · Greding · Ingolstadt und Umgebung
 sections={'contact':contact, 'towns':towns, 'plans':Path('_src/pakete.html').read_text(),
           'region':Path('_src/region.html').read_text()}
 css_version=sha256(Path('site.css').read_bytes()).hexdigest()[:10]
-share_images={'leistungen':'fotoboxen-1450.webp','audio-gaestebuch-mieten':'video-gaestebuch.webp',
+share_images={'index':'social-preview-fotoboxverleih-rosskopf.jpg','leistungen':'fotoboxen-1450.webp','audio-gaestebuch-mieten':'video-gaestebuch.webp',
               'fotospiegel-mieten':'fotospiegel-studio.webp'}
 urls=[]
 for slug,(label,title,desc) in pages.items():
@@ -47,13 +47,25 @@ for slug,(label,title,desc) in pages.items():
     body=Path('_src/'+slug+'.html').read_text()
     for key, fragment in sections.items():
         body=body.replace('{{'+key+'}}',fragment)
+    preview=base+share_images.get(slug,'header-produkte.webp')
+    preview_meta=''
+    if slug=='index':
+        alt='Fotoboxverleih Roßkopf – Fotobox, Sofortdruck und Event-Extras'
+        preview_meta=f"""<meta property="og:image:secure_url" content="{preview}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{alt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{preview}">
+<meta name="twitter:image:alt" content="{alt}">"""
     root='<base href="/">' if slug=='404' else ''
     Path(slug+'.html').write_text(f'''<!doctype html>
 <html lang="de"><head>
 <meta charset="utf-8">{root}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 {meta}<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta property="og:image" content="{base}{share_images.get(slug,'header-produkte.webp')}"><meta property="og:type" content="website">
+<meta property="og:image" content="{preview}">{preview_meta}<meta property="og:type" content="website">
 <link rel="icon" href="kamera.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css?v={css_version}"><script defer src="site.js"></script>
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
