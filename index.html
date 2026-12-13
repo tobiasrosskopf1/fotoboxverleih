@@ -313,7 +313,7 @@ details p{padding-top:14px;color:var(--muted);font-size:.9rem;margin:0}
 .hero-product-image img{display:block;width:100%;height:auto;aspect-ratio:1645/928;object-fit:contain}
 @media(max-width:600px){.hero-product .hero-actions .btn{width:auto}.hero-product .hero-content{width:calc(100% - 32px)}}
 </style>
-</head>
+<style>.hero.hero-product{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,60px);padding:clamp(100px,10vw,145px) max(24px,calc((100vw - 1280px)/2)) 48px;text-align:left;align-items:center}.hero-product .hero-content{width:100%;text-align:left}.hero-product h1{font-size:clamp(2rem,3.3vw,3.4rem)!important;margin-left:0!important}.hero-product p{margin-left:0}.hero-product .hero-actions{justify-content:flex-start}.hero-product-image{width:100%}.hero-product-image img{border-radius:8px;aspect-ratio:auto}@media(max-width:850px){.hero.hero-product{grid-template-columns:1fr;padding:110px 20px 30px}.hero-product .hero-content{text-align:left}}</style></head>
 
 <body>
 <header class="nav">
@@ -321,30 +321,13 @@ details p{padding-top:14px;color:var(--muted);font-size:.9rem;margin:0}
     <a class="brand" href="index.html" aria-label="Fotoboxverleih Roßkopf – Startseite">
       <span class="brand-name">Fotoboxverleih Roßkopf</span>
     </a>
-    <nav class="nav-links" aria-label="Hauptnavigation">
-      <a class="active" href="index.html">Startseite</a>
-      <a href="leistungen.html">Fotobox</a>
-      <a href="audio-gaestebuch-mieten.html">Audio-Gästebuch</a>
-      <a href="fotobox-extras.html">Fotobox-Zubehör</a>
-      <a href="fotospiegel-mieten.html">Fotospiegel</a>
-      <a href="persoenliches.html">Persönliches</a>
-      <a href="kontakt.html">Kontakt</a>
-    </nav>
+    <nav class="nav-links" aria-label="Hauptnavigation"><a class="active" aria-current="page" href="index.html">Startseite</a><a href="leistungen.html">Fotobox</a><a href="fotospiegel-mieten.html">Fotospiegel</a><a href="audio-gaestebuch-mieten.html">Gästebücher</a><a href="fotobox-extras.html">Zubehör</a><a href="persoenliches.html">Persönliches</a><a href="kontakt.html">Kontakt</a></nav>
     <button class="menu-btn" id="menuBtn" aria-label="Menü öffnen" aria-expanded="false">
       <svg id="menuIcon" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       <svg id="closeIcon" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="index.html">Startseite</a>
-    <a href="leistungen.html">Fotobox</a>
-    <a href="audio-gaestebuch-mieten.html">Audio-Gästebuch</a>
-    <a href="fotobox-extras.html">Fotobox-Zubehör</a>
-    <a href="fotospiegel-mieten.html">Fotospiegel</a>
-    <a href="persoenliches.html">Persönliches</a>
-    <a href="kontakt.html">Kontakt</a>
-    <a href="rechtliches.html">Impressum, Datenschutz & AGB</a>
-  </div>
+  <div class="mobile-menu" id="mobileMenu"><a class="active" aria-current="page" href="index.html">Startseite</a><a href="leistungen.html">Fotobox</a><a href="fotospiegel-mieten.html">Fotospiegel</a><a href="audio-gaestebuch-mieten.html">Gästebücher</a><a href="fotobox-extras.html">Zubehör</a><a href="persoenliches.html">Persönliches</a><a href="kontakt.html">Kontakt</a><a href="rechtliches.html">Impressum, Datenschutz &amp; AGB</a></div>
 </header>
 
 <main>
@@ -358,7 +341,7 @@ details p{padding-top:14px;color:var(--muted);font-size:.9rem;margin:0}
       <a class="btn btn-outline" href="#pakete">Pakete ansehen</a>
     </div>
   </div>
-  <div class="hero-product-image"><img src="header-produkte.webp" onerror="this.onerror=null;this.src='unsere-fotoboxen.webp';this.alt='Unsere drei Fotoboxen';" alt="Fotoboxen, Fotospiegel und Audio-Video-Gästebuch" width="1645" height="928" fetchpriority="high"></div>
+  <div class="hero-product-image"><img src="unsere-fotoboxen.webp" alt="Unsere drei Fotoboxen" fetchpriority="high"></div>
 </section>
 
 <section class="usps" aria-label="Vorteile">
@@ -428,7 +411,7 @@ details p{padding-top:14px;color:var(--muted);font-size:.9rem;margin:0}
   <div class="container split">
     <div class="copy">
       <span class="eyebrow">Mehr als nur ein Foto</span>
-      <h2>Momente, die bleiben.</h2>
+      <h2>Fotoboxen für deine Feier</h2>
       <p class="muted">Ein spontanes Lachen. Ein verrücktes Gruppenfoto. Deine Freunde gemeinsam vor der Kamera.</p>
       <p class="muted">Genau dafür gibt es die Fotobox. Sie bringt deine Gäste zusammen, sorgt für Unterhaltung und schafft Erinnerungen, die du direkt mit nach Hause nehmen kannst.</p>
       <div class="feature-list">
@@ -449,7 +432,7 @@ details p{padding-top:14px;color:var(--muted);font-size:.9rem;margin:0}
   <div class="container">
     <div class="center-head">
       <span class="eyebrow">Besondere Extras</span>
-      <h2>Mehr als nur eine Fotobox</h2>
+      <h2>Ausstattung und Service</h2>
       <p>Mit dem passenden Zubehör wird aus einer Fotobox ein komplettes Erlebnis für deine Gäste. Viele Extras kannst du flexibel zu deinem Paket dazubuchen.</p>
     </div>
 
@@ -556,7 +539,7 @@ details p{padding-top:14px;color:var(--muted);font-size:.9rem;margin:0}
     <div><img src="unsere-fotoboxen.webp" alt="Fotoboxen mit professioneller Beleuchtung" loading="lazy"></div>
     <div class="copy">
       <span class="eyebrow">Meine Fotoboxen</span>
-      <h2>Drei Fotoboxen. Drei individuelle Designs.</h2>
+      <h2>Unsere drei Fotobox-Modelle</h2>
       <p class="lead">Unterschiedliche Designs, passend für Hochzeiten, Geburtstage und Firmenevents.</p>
       <a class="btn btn-outline" href="leistungen.html">Fotobox-Pakete ansehen</a>
     </div>
@@ -567,7 +550,7 @@ details p{padding-top:14px;color:var(--muted);font-size:.9rem;margin:0}
   <div class="container">
     <div class="center-head">
       <span class="eyebrow">Für jeden Anlass</span>
-      <h2>Deine Feier. Deine Erinnerungen.</h2>
+      <h2>Beispielfotos</h2>
       <p>Ob Hochzeit, Geburtstag oder Firmenfeier – die Fotobox sorgt für gemeinsame Momente und Fotos, die man gerne wieder anschaut.</p>
     </div>
     <div class="occasion-grid">
@@ -677,7 +660,7 @@ details p{padding-top:14px;color:var(--muted);font-size:.9rem;margin:0}
   <div class="container">
     <div class="footer-cta">
       <img class="footer-cta-logo" src="paparossi-logo-transparent.png" alt="Logo Fotoboxverleih Roßkopf" loading="lazy" width="723" height="750">
-      <h2 style="color:var(--gold);font-style:italic">Bereit für besondere Erinnerungen?</h2>
+      <h2 style="color:var(--gold);font-style:italic">Wunschtermin anfragen</h2>
       <p class="muted">Frag jetzt unverbindlich an und finde heraus, ob deine Fotobox an deinem Wunschtermin verfügbar ist.</p>
       <a class="btn btn-primary" href="kontakt.html">Verfügbarkeit anfragen</a>
     </div>
@@ -700,8 +683,8 @@ details p{padding-top:14px;color:var(--muted);font-size:.9rem;margin:0}
         <h3>Navigation</h3>
         <a href="index.html">Startseite</a>
         <a href="leistungen.html">Fotobox</a>
-        <a href="audio-gaestebuch-mieten.html">Audio-Gästebuch</a>
-        <a href="fotobox-extras.html">Fotobox-Zubehör</a>
+        <a href="audio-gaestebuch-mieten.html">Gästebücher</a>
+        <a href="fotobox-extras.html">Zubehör</a>
         <a href="fotospiegel-mieten.html">Fotospiegel</a>
         <a href="persoenliches.html">Persönliches</a>
         <a href="kontakt.html">Kontakt</a>
