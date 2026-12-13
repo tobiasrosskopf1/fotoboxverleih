@@ -6,19 +6,22 @@ from html import escape
 base='https://www.fotoboxverleih-rosskopf.de/'
 brand='Fotoboxverleih Roßkopf'
 pages={
-'index':('Startseite','Fotobox, Fotospiegel & Gästebücher aus Titting','Miete deine Fotobox ab 179 € in Titting, Eichstätt, Beilngries und Greding. Vergleiche Preise für Fotospiegel, Gästebücher und Zubehör.'),
-'leistungen':('Fotobox','Fotobox mieten in Titting, Beilngries & Greding','Vergleiche Digitalpaket, Klassik mit Sofortdruck und Komplettpaket mit Druckflatrate. Ab 179 € inklusive Auf- und Abbau und Online-Galerie.'),
-'fotospiegel-mieten':('Fotospiegel','Fotospiegel mieten in Eichstätt und Umgebung','Miete den interaktiven Fotospiegel für 229 € zzgl. Fahrtkosten. So unterscheidet er sich von der Fotobox und so fragst du deinen Termin an.'),
+'index':('Startseite','Fotobox mieten ab 179 € – Titting & Umgebung','Miete deine Fotobox ab 179 € in Eichstätt, Beilngries, Greding und Ingolstadt. Vergleiche Preise für Fotospiegel, Gästebücher und Zubehör.'),
+'leistungen':('Fotobox','Fotobox mit Sofortdruck oder digital mieten','Vergleiche Digitalpaket, Klassik mit Sofortdruck und Komplettpaket mit Druckflatrate. Ab 179 € inklusive Auf- und Abbau und Online-Galerie.'),
+'fotospiegel-mieten':('Fotospiegel','Fotospiegel mieten in Eichstätt und Umgebung','65-Zoll-Magic-Mirror mit 43-Zoll-Touchscreen mieten. Digital für 229 € oder Klassik mit Sofortdruck für 349 € zuzüglich Fahrtkosten.'),
 'audio-gaestebuch-mieten':('Gästebücher','Audio-Gästebuch oder Video-Gästebuch mieten','Retro-Telefon für Sprachnachrichten für 40 € oder Audio-/Video-Gästebuch für 59 € mit Fotobox und 89 € einzeln. Verleih ab Titting.'),
-'fotobox-extras':('Zubehör','Fotobox-Zubehör und Candy Bar mieten','Preise und Fotos für Candy Bar, Hintergründe, Fotoaufgaben, Neonschilder und Sofortbildkamera. Wähle dein Drucklayout aus der PDF-Übersicht.'),
+'fotobox-extras':('Zubehör','Candy-Bar, Traubogen & Sofortbildkamera mieten','Preise und Fotos für Candy-Bar, Fotohintergründe, Fotoaufgaben, Neonschilder und Sofortbildkamera. Wähle dein Drucklayout aus der PDF-Übersicht.'),
 'persoenliches':('Persönliches','Tobias Roßkopf aus Titting','Wer bringt die Fotobox zu deiner Feier? Ich bin Tobias und kümmere mich von der Planung bis zum Abbau persönlich um deine Fotobox.'),
 'kontakt':('Kontakt','Wunschtermin anfragen','Frag Tobias nach einem freien Termin für Fotobox, Fotospiegel, Gästebuch oder Zubehör. Per Formular, Telefon oder E-Mail.'),
 'fotobox-eichstaett':('Fotobox','Fotobox mieten in Eichstätt ab 179 €','Plane deine Feier in Eichstätt mit konkreten Fahrtkosten, Platzbedarf, Druckformaten und Tipps zum Aufbau für private Feiern und Firmenveranstaltungen.'),
 'rechtliches':('Rechtliches','Impressum, Datenschutz und AGB','Anbieterinformationen, Datenschutzerklärung und Mietbedingungen für den Fotoboxverleih von Tobias Roßkopf in Titting.'),
 '404':('','Seite nicht gefunden','Zurück zum Fotoboxverleih Roßkopf.')}
 contact='<a href="mailto:info@fotoboxverleih-rosskopf.de">info@fotoboxverleih-rosskopf.de</a><a href="tel:+4915228494252">+49 1522 8494252</a>'
-business={'@type':'LocalBusiness','@id':base+'#verleih','name':brand,'url':base,'telephone':'+4915228494252','email':'info@fotoboxverleih-rosskopf.de','image':base+'header-produkte.webp','address':{'@type':'PostalAddress','streetAddress':'Dr.-Kurz-Platz 5','postalCode':'85135','addressLocality':'Titting','addressCountry':'DE'},'areaServed':['Titting','Eichstätt','Beilngries','Greding','Kinding','Kipfenberg','Denkendorf']}
-offers={'leistungen':[('Digitalpaket',179),('Klassik',299),('Komplettpaket',449)],'fotospiegel-mieten':[('Fotospiegel',229)],'audio-gaestebuch-mieten':[('Audio-Gästebuch',40),('Audio-/Video-Gästebuch mit Fotobox',59),('Audio-/Video-Gästebuch einzeln',89)],'fotobox-extras':[('Candy Bar einzeln',69),('Candy Bar mit Fotobox oder Audio-Gästebuch',45)]}
+business={'@type':'LocalBusiness','@id':base+'#verleih','name':brand,'url':base,'telephone':'+4915228494252','email':'info@fotoboxverleih-rosskopf.de','image':base+'header-produkte.webp','address':{'@type':'PostalAddress','streetAddress':'Dr.-Kurz-Platz 5','postalCode':'85135','addressLocality':'Titting','addressCountry':'DE'},'areaServed':['Titting','Eichstätt','Beilngries','Greding','Ingolstadt','Kinding','Kipfenberg','Denkendorf']}
+offers={'leistungen':[('Fotobox Digital',179),('Fotobox Klassik mit Sofortdruck',299),('Fotobox Komplettpaket',449)],'fotospiegel-mieten':[('Fotospiegel Digital',229),('Fotospiegel Klassik mit Sofortdruck',349)],'audio-gaestebuch-mieten':[('Audio-Gästebuch',40),('Audio-/Video-Gästebuch mit Fotobox',59),('Audio-/Video-Gästebuch einzeln',89)],'fotobox-extras':[('Traubogen aus Holz',50),('Sofortbildkamera Instax Square SQ1',25),('Fotohintergrund weißer Vorhang',30),('Pailletten-Hintergrund',30),('Candy Bar einzeln',69),('Candy Bar mit Fotobox oder Audio-Gästebuch',45)]}
+offers['leistungen'] += offers['fotospiegel-mieten']
+offers['index'] = offers['leistungen']
+business.update(logo=base+'kamera.svg',sameAs=['https://www.instagram.com/paparossi_photobooth/'])
 urls=[]
 for slug,(label,title,desc) in pages.items():
     url=base+('' if slug=='index' else slug+'.html')
@@ -30,7 +33,11 @@ for slug,(label,title,desc) in pages.items():
     nav=''.join('<a '+('aria-current="page" ' if key==slug else 'class="active" ' if name==label else '')+f'href="{key}.html">{name}</a>' for key,(name,*_) in list(pages.items())[:7])
     schema={'@context':'https://schema.org','@graph':[business,{'@type':'WebPage','url':url,'name':pages[slug][1],'about':{'@id':business['@id']}}]}
     schema['@graph'] += [{'@type':'Service','name':name,'provider':{'@id':business['@id']},'offers':{'@type':'Offer','price':price,'priceCurrency':'EUR','url':url}} for name,price in offers.get(slug,[])]
-    body=Path('_src/'+slug+'.html').read_text().replace('{{contact}}',contact)
+    if slug not in ('404','index'):
+        schema['@graph'].append({'@type':'BreadcrumbList','itemListElement':[
+            {'@type':'ListItem','position':1,'name':'Startseite','item':base},
+            {'@type':'ListItem','position':2,'name':pages[slug][1],'item':url}]})
+    body=Path('_src/'+slug+'.html').read_text().replace('{{contact}}',contact).replace('{{plans}}',Path('_src/pakete.html').read_text())
     root='<base href="/">' if slug=='404' else ''
     Path(slug+'.html').write_text(f'''<!doctype html>
 <html lang="de"><head>
