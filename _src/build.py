@@ -7,8 +7,8 @@ from html import escape
 base='https://www.fotoboxverleih-rosskopf.de/'
 brand='Fotoboxverleih Roßkopf'
 pages={
-'index':('Startseite','Fotobox mieten ab 179 € – Titting & Umgebung','Miete deine Fotobox ab 179 € in Eichstätt, Beilngries, Greding und Ingolstadt. Vergleiche Preise für Fotospiegel, Gästebücher und Zubehör.'),
-'leistungen':('Fotobox','Fotobox mit Sofortdruck oder digital mieten','Vergleiche Digitalpaket, Klassik mit Sofortdruck und Komplettpaket mit Druckflatrate. Ab 179 € inklusive Auf- und Abbau und Online-Galerie.'),
+'index':('Startseite','Fotobox mieten ab 179 € in Titting und Umgebung','Fotobox ab 179 € mit Auf- und Abbau in Titting, Eichstätt, Beilngries, Greding und Ingolstadt. Pakete mit Sofortdruck, Fotospiegel und Gästebücher vergleichen.'),
+'leistungen':('Fotobox','Fotobox mit Sofortdruck mieten ab 299 €','Digital ab 179 €, Klassik mit 350 Ausdrucken ab 299 € oder Komplettpaket mit Druckflatrate. Inklusive Online-Galerie und Holzrequisiten.'),
 'fotospiegel-mieten':('Fotospiegel','Fotospiegel mieten in Eichstätt und Umgebung','Fotospiegel mieten ab 229 €. Vergleiche Digital, Klassik mit 350 Ausdrucken und das Komplettpaket für 499 € mit Druckflatrate und Audio-Gästebuch.'),
 'audio-gaestebuch-mieten':('Gästebücher','Audio-Gästebuch oder Video-Gästebuch mieten','Ergänze deine Fotobox mit einem Audio-Gästebuch für 40 € oder einem Audio-/Video-Gästebuch für 59 €. So funktioniert die Aufnahme am Telefon.'),
 'fotobox-extras':('Zubehör','Candy-Bar, Traubogen & Sofortbildkamera mieten','Preise und Fotos für Candy-Bar, Fotohintergründe, Fotoaufgaben, Neonschilder und Sofortbildkamera. Wähle dein Drucklayout aus der PDF-Übersicht.'),
@@ -35,10 +35,14 @@ for slug,(label,title,desc) in pages.items():
     meta='<meta name="robots" content="noindex">'
     if slug!='404':
         urls.append(url)
-        meta=f'<link rel="canonical" href="{url}"><meta property="og:url" content="{url}">'
+        meta=f'<meta name="robots" content="max-image-preview:large"><link rel="canonical" href="{url}"><meta property="og:url" content="{url}">'
     title=escape(title+' | '+brand)
-    nav=''.join('<a '+('aria-current="page" ' if key==slug else 'class="active" ' if name==label else '')+f'href="{key}.html">{name}</a>' for key,(name,*_) in list(pages.items())[:7])
+    nav=''.join('<a '+('aria-current="page" ' if key==slug else 'class="active" ' if name==label else '')+f'href="{key+".html" if key!="index" else "/"}">{name}</a>' for key,(name,*_) in list(pages.items())[:7])
     schema={'@context':'https://schema.org','@graph':[business,{'@type':'WebPage','url':url,'name':pages[slug][1],'about':{'@id':business['@id']}}]}
+    if slug!='404':
+        website={'@type':'WebSite','@id':base+'#website','url':base,'name':brand,'publisher':{'@id':business['@id']}}
+        schema['@graph'][1].update(isPartOf={'@id':website['@id']},inLanguage='de-DE',description=desc)
+        schema['@graph'].append(website)
     schema['@graph'] += [{'@type':'Service','name':name,'provider':{'@id':business['@id']},'offers':{'@type':'Offer','price':price,'priceCurrency':'EUR','url':url}} for name,price in offers.get(slug,[])]
     if slug not in ('404','index'):
         schema['@graph'].append({'@type':'BreadcrumbList','itemListElement':[
@@ -72,7 +76,7 @@ for slug,(label,title,desc) in pages.items():
 </head><body>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
 <header><div class="wrap bar">
-<a class="brand" href="index.html" aria-label="{brand} – Startseite"><img src="kamera.svg" width="72" height="57" alt=""><span>Fotoboxverleih<strong>Rosskopf</strong></span></a>
+<a class="brand" href="/" aria-label="{brand} – Startseite"><img src="kamera.svg" width="72" height="57" alt=""><span>Fotoboxverleih<strong>Rosskopf</strong></span></a>
 <button id="menu" aria-expanded="false" aria-controls="links">Menü</button>
 <nav id="links" aria-label="Hauptnavigation">{nav}</nav>
 <a class="btn appointment" href="kontakt.html#contactForm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="17" rx="2"/><path d="M7 2v6m10-6v6M2 11h20"/></svg>Wunschtermin anfragen</a>
