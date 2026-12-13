@@ -28,9 +28,22 @@
 <label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label>
 <label>Anlass<input name="anlass"></label>
 <label>Gästezahl<input name="gaestezahl" type="number" min="1"></label>
-<label>Fotobox<select name="paket"><option>Beratung gewünscht</option><option id="digital">Digital · 179 €</option><option id="klassik">Klassik · 299 €</option><option id="premium">Komplettpaket · 449 €</option><option id="ohne">Ohne Fotobox</option></select></label></div>
+<label class="package-select">Fotobox / Fotospiegel
+  <select name="paket">
+    <option>Beratung gewünscht</option>
+    <optgroup label="Fotobox">
+      <option id="digital">Fotobox Digital · 179 €</option>
+      <option id="klassik">Fotobox Klassik · 299 €</option>
+      <option id="premium">Fotobox Komplettpaket · 449 €</option>
+    </optgroup>
+    <optgroup label="Fotospiegel">
+      <option id="spiegel">Fotospiegel Digital · 229 €</option>
+      <option id="spiegel-klassik">Fotospiegel Klassik · 349 €</option>
+    </optgroup>
+    <option id="ohne">Nur Gästebuch oder Zubehör</option>
+  </select>
+</label></div>
 <fieldset id="eventmodule"><legend>Weitere Wünsche</legend>
-<label>Fotospiegel<select name="eventmodule[]"><option value="">Ohne Fotospiegel</option><option id="spiegel">Fotospiegel Digital · 229 €</option><option id="spiegel-klassik">Fotospiegel Klassik · 349 €</option></select></label>
 <label><input name="extras[]" type="checkbox" id="audio" value="Audio-Gästebuch">Audio-Gästebuch · 40 € oder im Komplettpaket inklusive</label>
 <label><input name="eventmodule[]" type="checkbox" id="video" value="Audio-/Video-Gästebuch">Audio-/Video-Gästebuch · 89 € oder 59 € mit Fotobox</label>
 <label><input name="eventmodule[]" type="checkbox" id="candybar" value="Candy Bar">Candy Bar · 69 € oder 45 € mit Fotobox oder Audio-Gästebuch</label>
@@ -40,7 +53,8 @@
 <label><input name="extras[]" type="checkbox" id="holz" value="Holz-Hexagon">Holz-Hexagon · 50 €</label>
 <label><input name="extras[]" type="checkbox" id="fotoaufgaben" value="Fotoaufgaben">Fotoaufgaben · 10 € oder im Komplettpaket inklusive</label>
 <label><input name="extras[]" type="checkbox" id="drucklayouts" value="Drucklayout">Drucklayout · 10 € oder in Klassik und Komplettpaket inklusive</label>
-<label><input name="extras[]" type="checkbox" id="neonschilder" value="Neonschilder">Neonschilder · 5 € zur Fotobox</label>
+<label><input name="extras[]" type="checkbox" id="neonschilder" value="Better Together">Neonschild „Better Together“ · 5 € zur Fotobox</label>
+<label><input name="extras[]" type="checkbox" id="just-married" value="Just Married">Neonschild „Just Married“</label>
 <label><input name="extras[]" type="checkbox" id="instax" value="Instax">Instax · 25 € zuzüglich Film</label></details></fieldset>
 <label>Deine Nachricht<textarea name="nachricht" rows="4"></textarea></label>
 <label><input type="checkbox" required name="datenschutz" value="zugestimmt"><span>Ich habe die <a href="rechtliches.html#datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage zu. *</span></label>
@@ -48,6 +62,6 @@
 
 </main>
 <footer><div class="wrap"><div><strong>Fotoboxverleih Roßkopf</strong><a href="mailto:info@fotoboxverleih-rosskopf.de">info@fotoboxverleih-rosskopf.de</a><a href="tel:+4915228494252">+49 1522 8494252</a><a href="https://www.instagram.com/paparossi_photobooth/">Instagram</a></div>
-<div><a href="index.html">Startseite</a><a href="leistungen.html">Fotobox</a><a href="fotospiegel-mieten.html">Fotospiegel</a><a href="audio-gaestebuch-mieten.html">Gästebücher</a><a href="fotobox-extras.html">Zubehör</a><a href="persoenliches.html">Persönliches</a><a aria-current="page" href="kontakt.html">Kontakt</a></div><div><a href="fotobox-eichstaett.html">Fotobox in Eichstätt</a><a href="rechtliches.html#impressum">Impressum</a><a href="rechtliches.html#datenschutz">Datenschutz</a><a href="rechtliches.html#agb">Mietbedingungen</a></div>
+<div><a href="index.html">Startseite</a><a href="leistungen.html">Fotobox</a><a href="fotospiegel-mieten.html">Fotospiegel</a><a href="audio-gaestebuch-mieten.html">Gästebücher</a><a href="fotobox-extras.html">Zubehör</a><a href="persoenliches.html">Persönliches</a><a aria-current="page" href="kontakt.html">Kontakt</a></div><div><a href="rechtliches.html#impressum">Impressum</a><a href="rechtliches.html#datenschutz">Datenschutz</a><a href="rechtliches.html#agb">Mietbedingungen</a></div>
 <small>Fahrtkosten ab Titting-Altdorf 0,40 €/km. Gemäß § 19 UStG wird keine Umsatzsteuer ausgewiesen.</small></div></footer>
 </body></html>

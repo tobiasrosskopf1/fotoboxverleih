@@ -8,7 +8,7 @@ brand='Fotoboxverleih Roßkopf'
 pages={
 'index':('Startseite','Fotobox mieten ab 179 € – Titting & Umgebung','Miete deine Fotobox ab 179 € in Eichstätt, Beilngries, Greding und Ingolstadt. Vergleiche Preise für Fotospiegel, Gästebücher und Zubehör.'),
 'leistungen':('Fotobox','Fotobox mit Sofortdruck oder digital mieten','Vergleiche Digitalpaket, Klassik mit Sofortdruck und Komplettpaket mit Druckflatrate. Ab 179 € inklusive Auf- und Abbau und Online-Galerie.'),
-'fotospiegel-mieten':('Fotospiegel','Fotospiegel mieten in Eichstätt und Umgebung','65-Zoll-Magic-Mirror mit 43-Zoll-Touchscreen mieten. Digital für 229 € oder Klassik mit Sofortdruck für 349 € zuzüglich Fahrtkosten.'),
+'fotospiegel-mieten':('Fotospiegel','Fotospiegel mieten in Eichstätt und Umgebung','Interaktiven Fotospiegel mieten. Digital mit Online-Galerie für 229 € oder Klassik mit 350 Sofortdrucken für 349 € zzgl. Fahrtkosten.'),
 'audio-gaestebuch-mieten':('Gästebücher','Audio-Gästebuch oder Video-Gästebuch mieten','Retro-Telefon für Sprachnachrichten für 40 € oder Audio-/Video-Gästebuch für 59 € mit Fotobox und 89 € einzeln. Verleih ab Titting.'),
 'fotobox-extras':('Zubehör','Candy-Bar, Traubogen & Sofortbildkamera mieten','Preise und Fotos für Candy-Bar, Fotohintergründe, Fotoaufgaben, Neonschilder und Sofortbildkamera. Wähle dein Drucklayout aus der PDF-Übersicht.'),
 'persoenliches':('Persönliches','Tobias Roßkopf aus Titting','Wer bringt die Fotobox zu deiner Feier? Ich bin Tobias und kümmere mich von der Planung bis zum Abbau persönlich um deine Fotobox.'),
@@ -22,6 +22,9 @@ offers={'leistungen':[('Fotobox Digital',179),('Fotobox Klassik mit Sofortdruck'
 offers['leistungen'] += offers['fotospiegel-mieten']
 offers['index'] = offers['leistungen']
 business.update(logo=base+'kamera.svg',sameAs=['https://www.instagram.com/paparossi_photobooth/'])
+towns='Titting · Eichstätt · Beilngries · Greding · Ingolstadt und Umgebung'
+sections={'contact':contact, 'towns':towns, 'plans':Path('_src/pakete.html').read_text(),
+          'region':Path('_src/region.html').read_text()}
 urls=[]
 for slug,(label,title,desc) in pages.items():
     url=base+('' if slug=='index' else slug+'.html')
@@ -37,7 +40,9 @@ for slug,(label,title,desc) in pages.items():
         schema['@graph'].append({'@type':'BreadcrumbList','itemListElement':[
             {'@type':'ListItem','position':1,'name':'Startseite','item':base},
             {'@type':'ListItem','position':2,'name':pages[slug][1],'item':url}]})
-    body=Path('_src/'+slug+'.html').read_text().replace('{{contact}}',contact).replace('{{plans}}',Path('_src/pakete.html').read_text())
+    body=Path('_src/'+slug+'.html').read_text()
+    for key, fragment in sections.items():
+        body=body.replace('{{'+key+'}}',fragment)
     root='<base href="/">' if slug=='404' else ''
     Path(slug+'.html').write_text(f'''<!doctype html>
 <html lang="de"><head>
@@ -60,7 +65,7 @@ for slug,(label,title,desc) in pages.items():
 {body}
 </main>
 <footer><div class="wrap"><div><strong>{brand}</strong>{contact}<a href="https://www.instagram.com/paparossi_photobooth/">Instagram</a></div>
-<div>{nav}</div><div><a href="fotobox-eichstaett.html">Fotobox in Eichstätt</a><a href="rechtliches.html#impressum">Impressum</a><a href="rechtliches.html#datenschutz">Datenschutz</a><a href="rechtliches.html#agb">Mietbedingungen</a></div>
+<div>{nav}</div><div><a href="rechtliches.html#impressum">Impressum</a><a href="rechtliches.html#datenschutz">Datenschutz</a><a href="rechtliches.html#agb">Mietbedingungen</a></div>
 <small>Fahrtkosten ab Titting-Altdorf 0,40 €/km. Gemäß § 19 UStG wird keine Umsatzsteuer ausgewiesen.</small></div></footer>
 </body></html>''')
 Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')

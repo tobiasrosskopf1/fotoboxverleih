@@ -17,7 +17,6 @@ if (form) {
   const params = new URLSearchParams(location.search);
   const choice = document.getElementById(params.get('p'));
   if (choice?.matches('option')) choice.selected = true;
-  if (choice?.closest('select')?.name === "eventmodule[]") document.getElementById("ohne").selected = true;
   if (choice?.matches('input[type=checkbox]')) {
     choice.checked = true;
     const group = choice.closest('details');
