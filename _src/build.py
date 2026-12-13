@@ -8,8 +8,8 @@ brand='Fotoboxverleih Roßkopf'
 pages={
 'index':('Startseite','Fotobox mieten ab 179 € – Titting & Umgebung','Miete deine Fotobox ab 179 € in Eichstätt, Beilngries, Greding und Ingolstadt. Vergleiche Preise für Fotospiegel, Gästebücher und Zubehör.'),
 'leistungen':('Fotobox','Fotobox mit Sofortdruck oder digital mieten','Vergleiche Digitalpaket, Klassik mit Sofortdruck und Komplettpaket mit Druckflatrate. Ab 179 € inklusive Auf- und Abbau und Online-Galerie.'),
-'fotospiegel-mieten':('Fotospiegel','Fotospiegel mieten in Eichstätt und Umgebung','Interaktiven Fotospiegel mieten. Digital mit Online-Galerie für 229 € oder Klassik mit 350 Sofortdrucken für 349 € zzgl. Fahrtkosten.'),
-'audio-gaestebuch-mieten':('Gästebücher','Audio-Gästebuch oder Video-Gästebuch mieten','Retro-Telefon für Sprachnachrichten für 40 € oder Audio-/Video-Gästebuch für 59 € mit Fotobox und 89 € einzeln. Verleih ab Titting.'),
+'fotospiegel-mieten':('Fotospiegel','Fotospiegel mieten in Eichstätt und Umgebung','Fotospiegel mieten ab 229 €. Vergleiche Digital, Klassik mit 350 Ausdrucken und das Komplettpaket für 499 € mit Druckflatrate und Audio-Gästebuch.'),
+'audio-gaestebuch-mieten':('Gästebücher','Audio-Gästebuch oder Video-Gästebuch mieten','Ergänze deine Fotobox mit einem Audio-Gästebuch für 40 € oder einem Audio-/Video-Gästebuch für 59 €. So funktioniert die Aufnahme am Telefon.'),
 'fotobox-extras':('Zubehör','Candy-Bar, Traubogen & Sofortbildkamera mieten','Preise und Fotos für Candy-Bar, Fotohintergründe, Fotoaufgaben, Neonschilder und Sofortbildkamera. Wähle dein Drucklayout aus der PDF-Übersicht.'),
 'persoenliches':('Persönliches','Tobias Roßkopf aus Titting','Wer bringt die Fotobox zu deiner Feier? Ich bin Tobias und kümmere mich von der Planung bis zum Abbau persönlich um deine Fotobox.'),
 'kontakt':('Kontakt','Wunschtermin anfragen','Frag Tobias nach einem freien Termin für Fotobox, Fotospiegel, Gästebuch oder Zubehör. Per Formular, Telefon oder E-Mail.'),
@@ -18,7 +18,7 @@ pages={
 '404':('','Seite nicht gefunden','Zurück zum Fotoboxverleih Roßkopf.')}
 contact='<a href="mailto:info@fotoboxverleih-rosskopf.de">info@fotoboxverleih-rosskopf.de</a><a href="tel:+4915228494252">+49 1522 8494252</a>'
 business={'@type':'LocalBusiness','@id':base+'#verleih','name':brand,'url':base,'telephone':'+4915228494252','email':'info@fotoboxverleih-rosskopf.de','image':base+'header-produkte.webp','address':{'@type':'PostalAddress','streetAddress':'Dr.-Kurz-Platz 5','postalCode':'85135','addressLocality':'Titting','addressCountry':'DE'},'areaServed':['Titting','Eichstätt','Beilngries','Greding','Ingolstadt','Kinding','Kipfenberg','Denkendorf']}
-offers={'leistungen':[('Fotobox Digital',179),('Fotobox Klassik mit Sofortdruck',299),('Fotobox Komplettpaket',449)],'fotospiegel-mieten':[('Fotospiegel Digital',229),('Fotospiegel Klassik mit Sofortdruck',349)],'audio-gaestebuch-mieten':[('Audio-Gästebuch',40),('Audio-/Video-Gästebuch mit Fotobox',59),('Audio-/Video-Gästebuch einzeln',89)],'fotobox-extras':[('Traubogen aus Holz',50),('Sofortbildkamera Instax Square SQ1',25),('Fotohintergrund weißer Vorhang',30),('Pailletten-Hintergrund',30),('Candy Bar einzeln',69),('Candy Bar mit Fotobox oder Audio-Gästebuch',45)]}
+offers={'leistungen':[('Fotobox Digital',179),('Fotobox Klassik mit Sofortdruck',299),('Fotobox Komplettpaket',449)],'fotospiegel-mieten':[('Fotospiegel Digital',229),('Fotospiegel Klassik mit Sofortdruck',349),('Fotospiegel Komplettpaket',499)],'audio-gaestebuch-mieten':[('Audio-Gästebuch mit Fotobox',40),('Audio-/Video-Gästebuch mit Fotobox',59)],'fotobox-extras':[('Traubogen aus Holz',50),('Sofortbildkamera Instax Square SQ1',25),('Fotohintergrund weißer Vorhang',30),('Pailletten-Hintergrund',30),('Candy-Bar mit Fotobox',45)]}
 offers['leistungen'] += offers['fotospiegel-mieten']
 offers['index'] = offers['leistungen']
 business.update(logo=base+'kamera.svg',sameAs=['https://www.instagram.com/paparossi_photobooth/'])
