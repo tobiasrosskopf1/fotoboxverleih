@@ -164,7 +164,7 @@ fieldset select{margin-bottom:1em}
 .places a:hover{background:#634313}
 .package-select{grid-column:1/-1}
 .mirror{max-width:1350px;grid-template-columns:1.1fr .9fr}
-.mirror figcaption{font-size:.8em}
+.mirror figcaption,#holzwaren figcaption{font-size:clamp(12px,.75em,14px)}
 .duo article{display:flex;flex-direction:column;align-items:start}
 .duo article>p:last-of-type{margin-top:auto}
 .duo article>img{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:1.5em}
