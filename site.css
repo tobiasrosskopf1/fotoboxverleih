@@ -60,8 +60,9 @@ details p{margin:1em 0 0}
 .inquiry{align-items:start}
 input:not([type=checkbox],[hidden]),select,textarea{width:100%;border:1px solid #998d79;border-radius:4px;background:white;padding:.65em;display:block;margin-top:.35em;min-width:0}
 .fields{gap:1em;margin:0}
+label[hidden]{display:none}
 label{min-width:0;display:block}
-label:has([type=checkbox]){display:flex;gap:.6em;align-items:start;margin:.8em 0}
+label:not([hidden]):has([type=checkbox]){display:flex;gap:.6em;align-items:start;margin:.8em 0}
 input[type=checkbox]{flex:none;width:1.2em;height:1.2em;accent-color:var(--gold);margin:.2em 0}
 fieldset{border:0;padding:0;min-width:0;margin:1.5em 0 0}
 footer{background:var(--ink);color:white}

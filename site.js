@@ -22,6 +22,22 @@ if (form) {
     const group = choice.closest('details');
     if (group) group.open = true;
   }
+  const included = form.querySelector('#inklusive');
+  function updatePackage() {
+    const complete = ['premium', 'spiegel-komplett'].includes(form.elements.paket.selectedOptions[0]?.id);
+    included.hidden = included.disabled = !complete;
+    const extra = form.elements.Paketextra.value;
+    for (const id of ['audio','video','hintergruende','pailletten','fotoaufgaben','drucklayouts']) {
+      const field = document.getElementById(id);
+      const duplicate = id === 'audio' ? extra === 'Audio-Gästebuch'
+        : id === 'video' ? extra === 'Video-Gästebuch'
+        : ['hintergruende','pailletten'].includes(id) ? extra === 'Fotohintergrund' : true;
+      field.disabled = field.closest('label').hidden = complete && duplicate;
+    }
+  }
+  form.addEventListener('change', updatePackage);
+  form.addEventListener('reset', () => setTimeout(updatePackage, 0));
+  updatePackage();
   if (params.get('ort') === 'Eichstätt') form.elements.ort.value = 'Eichstätt';
   const now = new Date();
   form.elements.datum.min = new Date(now - now.getTimezoneOffset()*60000).toISOString().slice(0,10);

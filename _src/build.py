@@ -9,7 +9,7 @@ brand='Fotoboxverleih Roßkopf'
 pages={
 'index':('Startseite','Fotobox mieten ab 179 € in Titting und Umgebung','Fotobox ab 179 € mit Auf- und Abbau in Titting, Eichstätt, Beilngries, Greding und Ingolstadt. Pakete mit Sofortdruck, Fotospiegel und Gästebücher vergleichen.'),
 'leistungen':('Fotobox','Fotobox mit Sofortdruck mieten ab 299 €','Digital ab 179 €, Klassik mit 350 Ausdrucken ab 299 € oder Komplettpaket mit Druckflatrate. Inklusive Online-Galerie und Holzrequisiten.'),
-'fotospiegel-mieten':('Fotospiegel','Fotospiegel mieten in Eichstätt und Umgebung','Fotospiegel mieten ab 229 €. Vergleiche Digital, Klassik mit 350 Ausdrucken und das Komplettpaket für 499 € mit Druckflatrate und Audio-Gästebuch.'),
+'fotospiegel-mieten':('Fotospiegel','Fotospiegel mieten in Eichstätt und Umgebung','Fotospiegel mieten ab 229 €. Vergleiche Digital, Klassik mit 350 Ausdrucken und das Komplettpaket für 499 € mit Druckflatrate, Fotoaufgaben und einem Extra nach Wahl.'),
 'audio-gaestebuch-mieten':('Gästebücher','Audio-Gästebuch oder Video-Gästebuch mieten','Ergänze deine Fotobox mit einem Audio-Gästebuch für 40 € oder einem Audio-/Video-Gästebuch für 60 €. So funktioniert die Aufnahme am Telefon.'),
 'fotobox-extras':('Zubehör','Candy-Bar, Traubogen & Sofortbildkamera mieten','Preise und Fotos für Candy-Bar, Fotohintergründe, Fotoaufgaben, Neonschilder und Sofortbildkamera. Wähle dein Drucklayout aus der PDF-Übersicht.'),
 'persoenliches':('Persönliches','Tobias Roßkopf aus Titting','Wer bringt die Fotobox zu deiner Feier? Ich bin Tobias und kümmere mich von der Planung bis zum Abbau persönlich um deine Fotobox.'),
@@ -72,7 +72,7 @@ for slug,(label,title,desc) in pages.items():
 {meta}<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <meta property="og:image" content="{preview}">{preview_meta}<meta property="og:type" content="website">
 <link rel="icon" href="kamera.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v={css_version}"><script defer src="site.js"></script>
+<link rel="stylesheet" href="site.css?v={css_version}"><script defer src="site.js?v={sha256(Path('site.js').read_bytes()).hexdigest()[:10]}"></script>
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
 {intro_style}</head><body>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
