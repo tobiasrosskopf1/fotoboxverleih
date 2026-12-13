@@ -300,6 +300,19 @@ details p{padding-top:14px;color:var(--muted);font-size:.9rem;margin:0}
 }
 </style>
 <style>@media (min-width:1051px){.nav-links a{white-space:nowrap}}</style>
+<style>
+.hero.hero-product{display:flex;flex-direction:column;align-items:center;min-height:0;background:#faf8f4;color:#191919;text-align:center;padding:clamp(36px,6vw,80px) 0 0;gap:24px}
+.hero-product .hero-content{padding:0;text-align:center;width:min(1000px,calc(100% - 40px));margin:0 auto}
+.hero-product .eyebrow{color:#765522;background:none;border:0;padding:0;border-radius:0}
+.hero-product h1{color:#191919;max-width:950px;margin:14px auto 18px!important;font-size:clamp(2rem,4vw,3.8rem)!important}
+.hero-product p{color:#555;max-width:700px;margin:0 auto}
+.hero-product .hero-actions{justify-content:center;margin:24px 0 0}
+.hero-product .btn-outline{color:#191919;border-color:#a59a89;background:transparent}
+.hero-product .btn-outline:hover{background:#e7d9c8}
+.hero-product-image{width:min(1440px,100%);margin:0 auto}
+.hero-product-image img{display:block;width:100%;height:auto;aspect-ratio:1645/928;object-fit:contain}
+@media(max-width:600px){.hero-product .hero-actions .btn{width:auto}.hero-product .hero-content{width:calc(100% - 32px)}}
+</style>
 </head>
 
 <body>
@@ -335,18 +348,17 @@ details p{padding-top:14px;color:var(--muted);font-size:.9rem;margin:0}
 </header>
 
 <main>
-<section class="hero">
-  <div class="hero-bg"><img src="fotobox-mieten-premium.webp" alt="Fotobox mit Sofortdruck auf einer Feier" fetchpriority="high"></div>
-  <div class="hero-overlay"></div>
+<section class="hero hero-product">
   <div class="container hero-content">
-    <span class="eyebrow">Auf- und Abbau inklusive</span>
-    <h1>Fotobox mieten in <em>Eichstätt, Beilngries</em> & Greding</h1>
-    <p>Fotobox für deine Feier: Auf- und Abbau sowie persönlicher Support sind in jedem Paket inklusive.</p>
+    <span class="eyebrow">Regionaler Verleih aus Titting</span>
+    <h1>Fotobox mieten in Eichstätt, Beilngries &amp; Greding</h1>
+    <p>Fotoboxen, Fotospiegel und Audio-/Video-Gästebücher für deine Feier. Persönlicher Service und faire Preise.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="kontakt.html">Verfügbarkeit anfragen</a>
       <a class="btn btn-outline" href="#pakete">Pakete ansehen</a>
     </div>
   </div>
+  <div class="hero-product-image"><img src="header-produkte.webp" onerror="this.onerror=null;this.src='unsere-fotoboxen.webp';this.alt='Unsere drei Fotoboxen';" alt="Fotoboxen, Fotospiegel und Audio-Video-Gästebuch" width="1645" height="928" fetchpriority="high"></div>
 </section>
 
 <section class="usps" aria-label="Vorteile">
