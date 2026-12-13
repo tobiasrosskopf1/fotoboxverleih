@@ -226,7 +226,7 @@ fieldset select{margin-bottom:1em}
 
 /* Instagram */
 footer .chat a{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:#edcf98;font-weight:600}
-footer .chat a:hover{color:white}
+footer .chat a:hover,footer .chat a:focus-visible{color:white}
 footer .instagram{display:inline-flex;align-items:center;gap:.85em;margin-top:8px;padding:.75em 1em .75em .75em;border-radius:12px;border:1px solid #635542;background:#282622;color:#FAF8F4;font-size:clamp(14px,1vw,17px);max-width:100%;line-height:1.45}
 .instagram b{display:block;font-size:1.08em}
 .instagram b+span{color:#E7D9C8}
