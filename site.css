@@ -224,22 +224,22 @@ fieldset select{margin-bottom:1em}
 }
 
 /* Instagram */
-footer .instagram{display:inline-flex;align-items:center;gap:.85em;margin-top:1.2em;padding:.75em 1em .75em .75em;border-radius:12px;border:1px solid #635542;background:#282622;color:#fff9ef;font-size:clamp(14px,1vw,17px);max-width:100%;line-height:1.45}
+footer .instagram{display:inline-flex;align-items:center;gap:.85em;margin-top:1.2em;padding:.75em 1em .75em .75em;border-radius:12px;border:1px solid #635542;background:#282622;color:#FAF8F4;font-size:clamp(14px,1vw,17px);max-width:100%;line-height:1.45}
 .instagram b{display:block;font-size:1.08em}
-.instagram b+span{color:#e2c89f}
-.ig-icon{display:grid;place-items:center;flex:none;width:3.1em;height:3.1em;color:#251b12;border-radius:28%;background:#dfbf83;position:relative;isolation:isolate}
-.ig-icon:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(circle at 23% 105%,#ffd465 4%,#f77932 26%,#df266e 51%,#a330ad 72%,#6357da 99%);opacity:0}
-.ig-arrow{margin-left:.5em;flex:none;color:#dfbf83}
-.instagram:is(:hover,:focus-visible,:active){text-decoration:none;border-color:#ef8aaa;background:#34232e}
-.instagram:is(:hover,:focus-visible,:active) .ig-icon{color:white;transform:rotate(-6deg)}
+.instagram b+span{color:#E7D9C8}
+.ig-icon{display:grid;place-items:center;flex:none;width:3.1em;height:3.1em;color:#191919;border-radius:28%;background:#B38A42;position:relative;isolation:isolate}
+.ig-icon:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--paper);opacity:0}
+.ig-arrow{margin-left:.5em;flex:none;color:#B38A42}
+.instagram:is(:hover,:focus-visible,:active){text-decoration:none;border-color:#B38A42;background:#191919}
+.instagram:is(:hover,:focus-visible,:active) .ig-icon{color:#191919;transform:rotate(-6deg)}
 .instagram:is(:hover,:focus-visible,:active) .ig-icon:before{opacity:1}
-.instagram:is(:hover,:focus-visible,:active) b+span{color:#ffaec7}
-.instagram:is(:hover,:focus-visible,:active) .ig-arrow{transform:translate(2px,-2px);color:#ffaec7}
+.instagram:is(:hover,:focus-visible,:active) b+span{color:#E7D9C8}
+.instagram:is(:hover,:focus-visible,:active) .ig-arrow{transform:translate(2px,-2px);color:#E7D9C8}
 @media(prefers-reduced-motion:no-preference){
   .instagram,.ig-icon,.ig-icon:before,.ig-arrow,.instagram b+span{transition:color .22s,background-color .22s,border-color .22s,opacity .22s,transform .22s}
 }
 @media(prefers-reduced-motion:reduce){
   .instagram:is(:hover,:focus-visible,:active) :is(.ig-icon,.ig-arrow){transform:none}
 }
-@media(hover:none){.ig-icon:before{opacity:1}.ig-icon{color:white}}
+@media(hover:none){.ig-icon:before{opacity:1}.ig-icon{color:#191919}}
 @media(max-width:355px){.ig-arrow{display:none}}
