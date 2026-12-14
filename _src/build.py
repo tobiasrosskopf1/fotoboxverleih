@@ -95,6 +95,6 @@ for slug,(label,title,desc) in pages.items():
   <svg class="ig-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
 </a></div>
 <div>{nav}</div><div><a href="rechtliches.html#impressum">Impressum</a><a href="rechtliches.html#datenschutz">Datenschutz</a><a href="rechtliches.html#agb">Mietbedingungen</a></div>
-<small>Fahrtkosten ab Titting-Altdorf 0,40 €/km. Gemäß § 19 UStG wird keine Umsatzsteuer ausgewiesen.</small></div></footer>
+</div></footer>
 </body></html>''')
 Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')
