@@ -110,9 +110,12 @@ h1{font-size:34px}
 .rating a:hover{text-decoration:underline}
 .plans a{width:100%;display:flex;justify-content:space-between;align-items:center;font-weight:600;text-decoration:none;padding:.75em 0;border-top:1px solid var(--line)}
 .plans a:first-of-type{margin-top:auto}
-.plans a strong{font-size:1.22em}
-.plans a strong:after{content:" →";font-size:.85em}
-.plans a:hover{background:#eee5d9}
+.plans a strong{display:block;font-size:1.26em;color:var(--ink);line-height:1.3}
+.plans a{font-size:.92em;line-height:1.5}
+.plans .ask{display:inline-flex;align-items:center;gap:.45em;padding:.48em .85em;border:1px solid #cbb28a;border-radius:2em;font-size:clamp(13px,.96vw,16px);color:#785217;background:#fbf6ed}
+.plans a:is(:hover,:focus-visible){text-decoration:none}
+.plans a:is(:hover,:focus-visible) .ask{background:var(--gold);border-color:var(--gold);color:white}
+@media(prefers-reduced-motion:no-preference){.plans .ask{transition:background-color .2s,color .2s,border-color .2s}}
 .travel{font-size:.95em}
 .prints{position:relative;padding:0 6% 14% 0}
 .prints img+img{position:absolute;bottom:0;right:0;width:44%;border:6px solid var(--paper);transform:rotate(4deg)}
