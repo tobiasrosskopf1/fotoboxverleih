@@ -120,7 +120,12 @@ h1{font-size:34px}
 .prints{position:relative;padding:0 6% 14% 0}
 .prints img+img{position:absolute;bottom:0;right:0;width:44%;border:6px solid var(--paper);transform:rotate(4deg)}
 .extras article{display:flex;flex-direction:column;align-items:start}
-.extras img{aspect-ratio:3/2;object-fit:contain;background:#f0e9df;margin-bottom:1.25em}
+.extras img{margin-bottom:1.25em}
+.index .extras img, .fotobox-extras .item img {
+  width:100%;height:auto;max-height:none;aspect-ratio:3/2;
+  object-fit:contain;object-position:center;background:#f2ebe1;
+  border:1px solid #e7d9c8;border-radius:12px;padding:12px;
+}
 .extras article>a{margin-top:auto}
 .extras{row-gap:3em}
 fieldset select{margin-bottom:1em}
@@ -192,7 +197,6 @@ fieldset select{margin-bottom:1em}
 .duo article{display:flex;flex-direction:column;align-items:start}
 .duo article>p:last-of-type{margin-top:auto}
 .duo article>img{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:1.5em}
-#requisiten img{max-height:460px}
 #requisiten small{margin-bottom:1em}
 @media(min-width:901px){
   .index .memories{grid-template-columns:1.1fr 1fr}

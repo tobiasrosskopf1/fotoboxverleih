@@ -72,6 +72,7 @@ for slug,(label,title,desc) in pages.items():
 {meta}<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <meta property="og:image" content="{preview}">{preview_meta}<meta property="og:type" content="website">
 <link rel="icon" href="kamera.svg" type="image/svg+xml">
+<link rel="preload" href="plus-jakarta-sans-v12-latin-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v={css_version}"><script defer src="site.js?v={sha256(Path('site.js').read_bytes()).hexdigest()[:10]}"></script>
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
 {intro_style}</head><body>
