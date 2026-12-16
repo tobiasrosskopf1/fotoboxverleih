@@ -28,7 +28,7 @@ sections={'contact':contact, 'towns':towns, 'plans':Path('_src/pakete.html').rea
           'region':Path('_src/region.html').read_text()}
 css_version=sha256(Path('site.css').read_bytes()).hexdigest()[:10]
 share_images={'index':'social-preview-fotoboxverleih-rosskopf.jpg','leistungen':'fotoboxen-1450.webp','audio-gaestebuch-mieten':'video-gaestebuch.webp',
-              'fotospiegel-mieten':'fotospiegel-studio.webp'}
+              'fotospiegel-mieten':'fotospiegel-gruppenfoto.webp'}
 urls=[]
 for slug,(label,title,desc) in pages.items():
     url=base+('' if slug=='index' else slug+'.html')
