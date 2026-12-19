@@ -1,0 +1,101 @@
+"""Run python3 _src/build.py in the repository root before committing."""
+from pathlib import Path
+import json
+from hashlib import sha256
+from html import escape
+
+base='https://www.fotoboxverleih-rosskopf.de/'
+brand='Fotoboxverleih Roßkopf'
+pages={
+'index':('Startseite','Fotobox mieten ab 179 € in Titting und Umgebung','Fotobox ab 179 € mit Auf- und Abbau in Titting, Eichstätt, Beilngries, Greding und Ingolstadt. Pakete mit Sofortdruck, Fotospiegel und Gästebücher vergleichen.'),
+'leistungen':('Fotobox','Fotobox mit Sofortdruck mieten ab 299 €','Digital ab 179 €, Klassik mit 350 Ausdrucken ab 299 € oder Komplettpaket mit Druckflatrate. Inklusive Online-Galerie und Holzrequisiten.'),
+'fotospiegel-mieten':('Fotospiegel','Fotospiegel mieten in Eichstätt und Umgebung','Fotospiegel mieten ab 229 €. Vergleiche Digital, Klassik mit 350 Ausdrucken und das Komplettpaket für 499 € mit Druckflatrate, Fotoaufgaben und einem Extra nach Wahl.'),
+'audio-gaestebuch-mieten':('Gästebücher','Audio-Gästebuch oder Video-Gästebuch mieten','Ergänze deine Fotobox mit einem Audio-Gästebuch für 40 € oder einem Audio-/Video-Gästebuch für 60 €. So funktioniert die Aufnahme am Telefon.'),
+'fotobox-extras':('Zubehör','Candy-Bar, Traubogen & Sofortbildkamera mieten','Preise und Fotos für Candy-Bar, Fotohintergründe, Fotoaufgaben, Neonschilder und Sofortbildkamera. Wähle dein Drucklayout aus der PDF-Übersicht.'),
+'persoenliches':('Persönliches','Tobias Roßkopf aus Titting','Wer bringt die Fotobox zu deiner Feier? Ich bin Tobias und kümmere mich von der Planung bis zum Abbau persönlich um deine Fotobox.'),
+'kontakt':('Kontakt','Wunschtermin anfragen','Frag Tobias nach einem freien Termin für Fotobox, Fotospiegel, Gästebuch oder Zubehör. Per Formular, Telefon oder E-Mail.'),
+'fotobox-eichstaett':('Fotobox','Fotobox mieten in Eichstätt ab 179 €','Plane deine Feier in Eichstätt mit konkreten Fahrtkosten, Platzbedarf, Druckformaten und Tipps zum Aufbau für private Feiern und Firmenveranstaltungen.'),
+'rechtliches':('Rechtliches','Impressum, Datenschutz und AGB','Anbieterinformationen, Datenschutzerklärung und Mietbedingungen für den Fotoboxverleih von Tobias Roßkopf in Titting.'),
+'404':('','Seite nicht gefunden','Zurück zum Fotoboxverleih Roßkopf.')}
+contact='<a href="mailto:info@fotoboxverleih-rosskopf.de">info@fotoboxverleih-rosskopf.de</a><a href="tel:+4915228494252">+49 1522 8494252</a>'
+business={'@type':'LocalBusiness','@id':base+'#verleih','name':brand,'url':base,'telephone':'+4915228494252','email':'info@fotoboxverleih-rosskopf.de','image':base+'header-produkte.webp','address':{'@type':'PostalAddress','streetAddress':'Dr.-Kurz-Platz 5','postalCode':'85135','addressLocality':'Titting','addressCountry':'DE'},'areaServed':['Titting','Eichstätt','Beilngries','Greding','Ingolstadt','Kinding','Kipfenberg','Denkendorf']}
+offers={'leistungen':[('Fotobox Digital',179),('Fotobox Klassik mit Sofortdruck',299),('Fotobox Komplettpaket',449)],'fotospiegel-mieten':[('Fotospiegel Digital',229),('Fotospiegel Klassik mit Sofortdruck',349),('Fotospiegel Komplettpaket',499)],'audio-gaestebuch-mieten':[('Audio-Gästebuch mit Fotobox',40),('Audio-/Video-Gästebuch mit Fotobox',60)],'fotobox-extras':[('Traubogen aus Holz',50),('Sofortbildkamera Instax Square SQ1',25),('Fotohintergrund weißer Vorhang',30),('Pailletten-Hintergrund',30),('Candy-Bar mit Fotobox',45)]}
+offers['leistungen'] += offers['fotospiegel-mieten']
+offers['index'] = offers['leistungen']
+business.update(logo=base+'kamera.svg',sameAs=['https://www.instagram.com/paparossi_photobooth/'])
+towns='Titting · Eichstätt · Beilngries · Greding · Ingolstadt und Umgebung'
+sections={'contact':contact, 'towns':towns, 'plans':Path('_src/pakete.html').read_text(),
+          'region':Path('_src/region.html').read_text()}
+css_version=sha256(Path('site.css').read_bytes()).hexdigest()[:10]
+share_images={'index':'social-preview-fotoboxverleih-rosskopf.jpg','leistungen':'fotoboxen-1450.webp','audio-gaestebuch-mieten':'video-gaestebuch.webp',
+              'fotospiegel-mieten':'fotospiegel-gruppenfoto.webp'}
+urls=[]
+for slug,(label,title,desc) in pages.items():
+    url=base+('' if slug=='index' else slug+'.html')
+    meta='<meta name="robots" content="noindex">'
+    if slug!='404':
+        urls.append(url)
+        meta=f'<meta name="robots" content="max-image-preview:large"><link rel="canonical" href="{url}"><meta property="og:url" content="{url}">'
+    title=escape(title+' | '+brand)
+    nav=''.join('<a '+('aria-current="page" ' if key==slug else 'class="active" ' if name==label else '')+f'href="{key+".html" if key!="index" else "/"}">{name}</a>' for key,(name,*_) in list(pages.items())[:7])
+    schema={'@context':'https://schema.org','@graph':[business,{'@type':'WebPage','url':url,'name':pages[slug][1],'about':{'@id':business['@id']}}]}
+    if slug!='404':
+        website={'@type':'WebSite','@id':base+'#website','url':base,'name':brand,'publisher':{'@id':business['@id']}}
+        schema['@graph'][1].update(isPartOf={'@id':website['@id']},inLanguage='de-DE',description=desc)
+        schema['@graph'].append(website)
+    schema['@graph'] += [{'@type':'Service','name':name,'provider':{'@id':business['@id']},'offers':{'@type':'Offer','price':price,'priceCurrency':'EUR','url':url}} for name,price in offers.get(slug,[])]
+    if slug not in ('404','index'):
+        schema['@graph'].append({'@type':'BreadcrumbList','itemListElement':[
+            {'@type':'ListItem','position':1,'name':'Startseite','item':base},
+            {'@type':'ListItem','position':2,'name':pages[slug][1],'item':url}]})
+    body=Path('_src/'+slug+'.html').read_text()
+    for key, fragment in sections.items():
+        body=body.replace('{{'+key+'}}',fragment)
+    intro_style='<style>\n.index .intro img{object-position:center 72%;opacity:.84;mask-image:linear-gradient(90deg,transparent,#0002 25%,black 64%)}\n@media(max-width:1050px){.index .intro img{mask-image:linear-gradient(90deg,transparent,#0002 52%,black 93%)}}\n@media(max-width:800px){.index .intro img{mask-image:linear-gradient(transparent,#0002 29%,black 55%)}}\n</style>\n' if slug=='index' else ''
+    preview=base+share_images.get(slug,'header-produkte.webp')
+    preview_meta=''
+    if slug=='index':
+        alt='Fotoboxverleih Roßkopf – Fotobox, Sofortdruck und Event-Extras'
+        preview_meta=f"""<meta property="og:image:secure_url" content="{preview}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{alt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{preview}">
+<meta name="twitter:image:alt" content="{alt}">"""
+    root='<base href="/">' if slug=='404' else ''
+    Path(slug+'.html').write_text(f'''<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8">{root}<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title><meta name="description" content="{desc}">
+{meta}<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
+<meta property="og:image" content="{preview}">{preview_meta}<meta property="og:type" content="website">
+<link rel="icon" href="kamera.svg" type="image/svg+xml">
+<link rel="preload" href="plus-jakarta-sans-v12-latin-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v={css_version}"><script defer src="site.js?v={sha256(Path('site.js').read_bytes()).hexdigest()[:10]}"></script>
+<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>
+{intro_style}</head><body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header><div class="wrap bar">
+<a class="brand" href="/" aria-label="{brand} – Startseite"><img src="kamera.svg" width="72" height="57" alt=""><span>Fotoboxverleih<strong>Rosskopf</strong></span></a>
+<button id="menu" aria-expanded="false" aria-controls="links">Menü</button>
+<nav id="links" aria-label="Hauptnavigation">{nav}</nav>
+<a class="btn appointment" href="kontakt.html#contactForm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="17" rx="2"/><path d="M7 2v6m10-6v6M2 11h20"/></svg>Wunschtermin anfragen</a>
+</div></header>
+<main id="inhalt" class="{slug}">
+{body}
+</main>
+<footer><div class="wrap"><div><strong>{brand}</strong>{contact}
+<div class="chat"><a href="https://wa.me/{business['telephone'].lstrip('+')}" rel="noreferrer"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3.5 17A10 10 0 1 1 7 20.6L2 22z"/><path fill="currentColor" stroke="none" d="M8 6.5q1-.3 1.4.5l1 2.4q.2.5-.9 1.6 1.2 2.5 3.8 3.4l1.2-1.4q.3-.3.8 0l2.4 1.2q.4 2.4-2.5 3-3.1 0-6.3-3.3T7 7.3z"/></svg>Schreib mir auf WhatsApp</a></div>
+<a class="instagram" href="https://www.instagram.com/paparossi_photobooth/" aria-label="Auf Instagram folgen – @paparossi_photobooth">
+  <span class="ig-icon"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6.3" r="1.25" fill="currentColor" stroke="none"/>
+  </svg></span>
+  <span><b>Auf Instagram folgen</b><span>@paparossi_photobooth</span></span>
+  <svg class="ig-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a></div>
+<div>{nav}</div><div><a href="rechtliches.html#impressum">Impressum</a><a href="rechtliches.html#datenschutz">Datenschutz</a><a href="rechtliches.html#agb">Mietbedingungen</a></div>
+</div></footer>
+</body></html>''')
+Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')

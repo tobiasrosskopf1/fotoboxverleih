@@ -1,0 +1,57 @@
+<section class="wrap inquiry"><div><small>Kontakt</small><h1>Ist dein Termin noch frei?</h1><p>Schick mir die Eckdaten deiner Feier. Ich prüfe die Verfügbarkeit und melde mich persönlich bei dir.</p><div class="direct">{{contact}}</div></div>
+<form id="contactForm" action="https://formspree.io/f/mbdpaobd" method="post">
+<p>Felder mit * sind erforderlich.</p>
+<input name="_gotcha" hidden tabindex="-1" autocomplete="off"><input type="hidden" name="_subject" value="Anfrage Fotoboxverleih Roßkopf">
+<div class="fields">
+<label>Dein Name *<input name="name" autocomplete="name" required></label>
+<label>E-Mail *<input name="email" type="email" autocomplete="email" required></label>
+<label>Datum<input name="datum" type="date"></label>
+<label>Veranstaltungsort<input name="ort"></label>
+<label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label>
+<label>Anlass<input name="anlass"></label>
+<label>Gästezahl<input name="gaestezahl" type="number" min="1"></label>
+<label class="package-select">Fotobox / Fotospiegel
+  <select name="paket">
+    <option>Beratung gewünscht</option>
+    <optgroup label="Fotobox">
+      <option id="digital">Fotobox Digital · 179 €</option>
+      <option id="klassik">Fotobox Klassik · 299 €</option>
+      <option id="premium">Fotobox Komplettpaket · 449 €</option>
+    </optgroup>
+    <optgroup label="Fotospiegel">
+      <option id="spiegel">Fotospiegel Digital · 229 €</option>
+      <option id="spiegel-klassik">Fotospiegel Klassik · 349 €</option>
+      <option id="spiegel-komplett">Fotospiegel Komplettpaket · 499 €</option>
+    </optgroup>
+    <option id="ohne">Nur Gästebuch oder Zubehör</option>
+    <option id="holzwaren">Personalisierte Holzwaren</option>
+  </select>
+</label></div>
+<fieldset id="inklusive" hidden disabled>
+  <legend>Im Komplettpaket inklusive</legend>
+  <p>Fotoaufgaben und individuelles Drucklayout sind immer dabei.</p>
+  <label>Welches Extra möchtest du dazu? *
+    <select name="Paketextra" required>
+      <option value="">Bitte auswählen</option>
+      <option>Fotohintergrund</option>
+      <option>Audio-Gästebuch</option>
+      <option>Video-Gästebuch</option>
+    </select>
+  </label>
+</fieldset>
+<fieldset id="eventmodule"><legend>Weitere Wünsche</legend>
+<label><input name="extras[]" type="checkbox" id="audio" value="Audio-Gästebuch">Audio-Gästebuch · 40 € mit Fotobox</label>
+<label><input name="eventmodule[]" type="checkbox" id="video" value="Audio-/Video-Gästebuch">Video-Gästebuch mit Audiofunktion · 60 € mit Fotobox</label>
+<label><input name="eventmodule[]" type="checkbox" id="candybar" value="Candy Bar">Candy-Bar · 45 € mit Fotobox</label>
+<details><summary>Hintergründe und weiteres Zubehör</summary>
+<label><input name="extras[]" type="checkbox" id="hintergruende" value="Vorhang">Weißer Vorhang · 30 €</label>
+<label><input name="extras[]" type="checkbox" id="pailletten" value="Pailletten">Pailletten-Hintergrund · 30 €</label>
+<label><input name="extras[]" type="checkbox" id="holz" value="Holz-Hexagon">Holz-Hexagon · 50 €</label>
+<label><input name="extras[]" type="checkbox" id="fotoaufgaben" value="Fotoaufgaben">Fotoaufgaben · 10 € oder im Komplettpaket inklusive</label>
+<label><input name="extras[]" type="checkbox" id="drucklayouts" value="Drucklayout">Drucklayout · 10 € oder in Klassik und Komplettpaket inklusive</label>
+<label><input name="extras[]" type="checkbox" id="neonschilder" value="Better Together">Neonschild „Better Together“ · 5 € zur Fotobox</label>
+<label><input name="extras[]" type="checkbox" id="just-married" value="Just Married">Neonschild „Just Married“</label>
+<label><input name="extras[]" type="checkbox" id="instax" value="Instax">Instax · 25 € zuzüglich Film</label></details></fieldset>
+<label>Deine Nachricht<textarea name="nachricht" rows="4"></textarea></label>
+<label><input type="checkbox" required name="datenschutz" value="zugestimmt"><span>Ich habe die <a href="rechtliches.html#datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage zu. *</span></label>
+<button class="btn">Anfrage senden</button><p role="status"></p></form></section>
