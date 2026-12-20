@@ -133,7 +133,7 @@ for slug,(label,title,desc) in pages.items():
     for key, fragment in sections.items():
         body=body.replace('{{'+key+'}}',fragment)
     body=re.sub(r'{{offer:([^}]+)}}', lambda m: package_offer(m, slug=='index'), body)
-    intro_style='<style>\n.index .intro img{object-position:center 72%;opacity:.84;mask-image:linear-gradient(90deg,transparent,#0002 25%,black 64%)}\n@media(max-width:1050px){.index .intro img{mask-image:linear-gradient(90deg,transparent,#0002 52%,black 93%)}}\n@media(max-width:800px){.index .intro img{mask-image:linear-gradient(transparent,#0002 29%,black 55%)}}\n</style>\n' if slug=='index' else ''
+    intro_style='<style>\n.index .intro h1{max-width:none;hyphens:none;font-size:clamp(30px,3.55vw,66px)}\n@media(max-width:800px){.index .intro h1{font-size:min(36px,6.45vw)}}\n.index .intro img{object-position:center 72%;opacity:.84;mask-image:linear-gradient(90deg,transparent,#0002 25%,black 64%)}\n@media(max-width:1050px){.index .intro img{mask-image:linear-gradient(90deg,transparent,#0002 52%,black 93%)}}\n@media(max-width:800px){.index .intro img{mask-image:linear-gradient(transparent,#0002 29%,black 55%)}}\n</style>\n' if slug=='index' else ''
     if slug=='fotospiegel-mieten':
         schema['@graph'].append({'@type':'FAQPage','@id':url+'#fragen','isPartOf':{'@id':url},'mainEntity':[
             {'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in questions]})
