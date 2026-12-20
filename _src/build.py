@@ -16,6 +16,7 @@ pages={
 'fotobox-extras':('Zubehör','Candy-Bar, Traubogen & Sofortbildkamera mieten','Preise und Fotos für Candy-Bar, Fotohintergründe, Fotoaufgaben, Neonschilder und Sofortbildkamera. Wähle dein Drucklayout aus der PDF-Übersicht.'),
 'persoenliches':('Persönliches','Tobias Roßkopf aus Titting','Wer bringt die Fotobox zu deiner Feier? Ich bin Tobias und kümmere mich von der Planung bis zum Abbau persönlich um deine Fotobox.'),
 'kontakt':('Kontakt','Wunschtermin anfragen','Frag Tobias nach einem freien Termin für Fotobox, Fotospiegel, Gästebuch oder Zubehör. Per Formular, Telefon oder E-Mail.'),
+'fotobox-ingolstadt':('Fotobox','Fotobox mieten in Ingolstadt ab 179 €','Fotobox oder Magic Mirror für Hochzeit, Geburtstag und Firmenfeier in Ingolstadt. Vergleiche Preise, plane die Anlieferung und frag deinen Termin an.'),
 'fotobox-eichstaett':('Fotobox','Fotobox mieten in Eichstätt ab 179 €','Plane deine Feier in Eichstätt mit Tipps zu Platzbedarf, Druckformaten und Aufbau für private Feiern und Firmenveranstaltungen.'),
 'rechtliches':('Rechtliches','Impressum, Datenschutz und AGB','Anbieterinformationen, Datenschutzerklärung und Mietbedingungen für den Fotoboxverleih von Tobias Roßkopf in Titting.'),
 '404':('','Seite nicht gefunden','Zurück zum Fotoboxverleih Roßkopf.')}
@@ -39,7 +40,7 @@ def package_offer(match, home):
 sections={'contact':contact, 'towns':towns, 'plans':Path('_src/pakete.html').read_text(),
           'region':Path('_src/region.html').read_text()}
 css_version=sha256(Path('site.css').read_bytes()).hexdigest()[:10]
-share_images={'index':'social-preview-fotoboxverleih-rosskopf.jpg','leistungen':'fotoboxen-1450.webp','audio-gaestebuch-mieten':'video-gaestebuch.webp',
+share_images={'fotobox-ingolstadt':'fotobox-komplettsetup-sofortdruck.webp','index':'social-preview-fotoboxverleih-rosskopf.jpg','leistungen':'fotoboxen-1450.webp','audio-gaestebuch-mieten':'video-gaestebuch.webp',
               'fotospiegel-mieten':'fotospiegel-gruppenfoto.webp'}
 questions=json.loads(Path('_src/fragen.json').read_text())
 sections['faq']=''.join(f'<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q,a in questions)
