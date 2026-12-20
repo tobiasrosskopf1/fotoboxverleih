@@ -38,7 +38,8 @@ if (form) {
   form.addEventListener('change', updatePackage);
   form.addEventListener('reset', () => setTimeout(updatePackage, 0));
   updatePackage();
-  if (params.get('ort') === 'Eichstätt') form.elements.ort.value = 'Eichstätt';
+  const town = params.get('ort');
+  if (town && /^[\p{L} .-]{1,60}$/u.test(town)) form.elements.ort.value = town;
   const now = new Date();
   form.elements.datum.min = new Date(now - now.getTimezoneOffset()*60000).toISOString().slice(0,10);
   const statusText = form.querySelector('[role=status]');
@@ -61,4 +62,25 @@ if (form) {
       send.disabled = false;
     }
   };
+}
+
+const calculator = document.querySelector('#kosten');
+if (calculator) {
+  const tariff = calculator.querySelector('#tarif');
+  const distance = calculator.querySelector('#strecke');
+  const total = calculator.querySelector('output');
+  const request = calculator.querySelector('a');
+  const eur = new Intl.NumberFormat('de-DE', {style:'currency',currency:'EUR'});
+  function estimate() {
+    const km = distance.valueAsNumber;
+    const cost = Number(tariff.selectedOptions[0].dataset.price);
+    request.href = 'kontakt.html?p=' + tariff.value + '#contactForm';
+    const travel = Math.round(km * 4 * 40) / 100;
+    total.textContent = !distance.validity.valid || !Number.isFinite(travel)
+      ? eur.format(cost) + ' Paketpreis. Gib die einfache Strecke in Kilometern ein.'
+      : eur.format(cost) + ' + ' + eur.format(travel) + ' Fahrtkosten = ca. ' + eur.format(cost + travel) + ' ohne weitere Extras.';
+  }
+  calculator.hidden = false;
+  calculator.addEventListener('input', estimate);
+  estimate();
 }

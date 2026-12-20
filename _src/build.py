@@ -1,6 +1,7 @@
 """Run python3 _src/build.py in the repository root before committing."""
 from pathlib import Path
 import json
+from urllib.parse import quote
 import re
 from hashlib import sha256
 from html import escape
@@ -8,9 +9,9 @@ from html import escape
 base='https://www.fotoboxverleih-rosskopf.de/'
 brand='Fotoboxverleih Roßkopf'
 pages={
-'index':('Startseite','Fotobox mieten ab 179 € in Titting und Umgebung','Fotobox ab 179 € mit Auf- und Abbau in Titting, Eichstätt, Beilngries, Greding und Ingolstadt. Pakete mit Sofortdruck, Fotospiegel und Gästebücher vergleichen.'),
-'leistungen':('Fotobox','Fotobox mit Sofortdruck mieten ab 299 €','Digital ab 179 €, Klassik mit 350 Ausdrucken ab 299 € oder Komplettpaket mit Druckflatrate. Inklusive Online-Galerie und Holzrequisiten.'),
-'fotospiegel-mieten':('Fotospiegel','Fotospiegel mieten in Eichstätt und Umgebung','Fotospiegel mieten ab 229 €. Vergleiche Digital, Klassik mit 350 Ausdrucken und das Komplettpaket für 499 € mit Druckflatrate, Fotoaufgaben und einem Extra nach Wahl.'),
+'index':('Startseite', 'Fotobox & Fotospiegel mieten in Titting und Umgebung', 'Fotobox ab 179 € oder Magic Mirror ab 229 € für deine Feier in Eichstätt, Beilngries, Greding und Ingolstadt. Auf- und Abbau inklusive. Termin anfragen.'),
+'leistungen':('Fotobox', 'Fotobox mieten in Beilngries und Ingolstadt', 'Fotobox ab 179 € für Hochzeit, Geburtstag und Firmenfeier. Mit Sofortdruck ab 299 € inklusive 350 Ausdrucken, persönlichem Layout und Online-Galerie.'),
+'fotospiegel-mieten':('Fotospiegel', 'Fotospiegel mieten in Eichstätt & Umgebung | Magic Mirror', 'Magic Mirror ab 229 € für deine Feier in Eichstätt, Beilngries, Greding und Ingolstadt. Mit Sofortdruck ab 349 €. Vergleiche die Pakete und frag deinen Termin an.'),
 'audio-gaestebuch-mieten':('Gästebücher','Audio-Gästebuch oder Video-Gästebuch mieten','Ergänze deine Fotobox mit einem Audio-Gästebuch für 40 € oder einem Audio-/Video-Gästebuch für 60 €. So funktioniert die Aufnahme am Telefon.'),
 'fotobox-extras':('Zubehör','Candy-Bar, Traubogen & Sofortbildkamera mieten','Preise und Fotos für Candy-Bar, Fotohintergründe, Fotoaufgaben, Neonschilder und Sofortbildkamera. Wähle dein Drucklayout aus der PDF-Übersicht.'),
 'persoenliches':('Persönliches','Tobias Roßkopf aus Titting','Wer bringt die Fotobox zu deiner Feier? Ich bin Tobias und kümmere mich von der Planung bis zum Abbau persönlich um deine Fotobox.'),
@@ -19,7 +20,7 @@ pages={
 'rechtliches':('Rechtliches','Impressum, Datenschutz und AGB','Anbieterinformationen, Datenschutzerklärung und Mietbedingungen für den Fotoboxverleih von Tobias Roßkopf in Titting.'),
 '404':('','Seite nicht gefunden','Zurück zum Fotoboxverleih Roßkopf.')}
 contact='<a href="mailto:info@fotoboxverleih-rosskopf.de">info@fotoboxverleih-rosskopf.de</a><a href="tel:+4915228494252">+49 1522 8494252</a>'
-business={'@type':'LocalBusiness','@id':base+'#verleih','name':brand,'url':base,'telephone':'+4915228494252','email':'info@fotoboxverleih-rosskopf.de','image':base+'header-produkte.webp','address':{'@type':'PostalAddress','streetAddress':'Dr.-Kurz-Platz 5','postalCode':'85135','addressLocality':'Titting','addressCountry':'DE'},'areaServed':['Titting','Eichstätt','Beilngries','Greding','Ingolstadt','Kinding','Kipfenberg','Denkendorf']}
+business={'@type':'LocalBusiness','@id':base+'#verleih','name':brand,'url':base,'telephone':'+4915228494252','email':'info@fotoboxverleih-rosskopf.de','image':base+'startseite-fotobox.webp','alternateName':'Paparossi Fotobox','address':{'@type':'PostalAddress','streetAddress':'Dr.-Kurz-Platz 5','postalCode':'85135','addressLocality':'Titting','addressCountry':'DE'},'areaServed':['Titting','Eichstätt','Beilngries','Greding','Ingolstadt','Kinding','Kipfenberg','Denkendorf','Thalmässing','Hilpoltstein','Weißenburg in Bayern','Berching']}
 offers={'leistungen':[('Fotobox Digital',179),('Fotobox Klassik mit Sofortdruck',299),('Fotobox Komplettpaket',449)],'fotospiegel-mieten':[('Fotospiegel Digital',229),('Fotospiegel Klassik mit Sofortdruck',349),('Fotospiegel Komplettpaket',499)],'audio-gaestebuch-mieten':[('Audio-Gästebuch mit Fotobox',40),('Audio-/Video-Gästebuch mit Fotobox',60)],'fotobox-extras':[('Traubogen aus Holz',50),('Sofortbildkamera Instax Square SQ1',25),('Fotohintergrund weißer Vorhang',30),('Pailletten-Hintergrund',30),('Candy-Bar mit Fotobox',45)]}
 offers['leistungen'] += offers['fotospiegel-mieten']
 offers['index'] = offers['leistungen']
@@ -40,6 +41,12 @@ sections={'contact':contact, 'towns':towns, 'plans':Path('_src/pakete.html').rea
 css_version=sha256(Path('site.css').read_bytes()).hexdigest()[:10]
 share_images={'index':'social-preview-fotoboxverleih-rosskopf.jpg','leistungen':'fotoboxen-1450.webp','audio-gaestebuch-mieten':'video-gaestebuch.webp',
               'fotospiegel-mieten':'fotospiegel-gruppenfoto.webp'}
+questions=json.loads(Path('_src/fragen.json').read_text())
+sections['faq']=''.join(f'<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q,a in questions)
+sections['places']=''.join(f'<a href="kontakt.html?ort={quote(t)}#contactForm">{escape(t)}</a>' for t in business['areaServed'])
+package_ids=['digital','klassik','premium','spiegel','spiegel-klassik','spiegel-komplett']
+sections['prices']=''.join(f'<option value="{code}" data-price="{price}">{name.removesuffix(" mit Sofortdruck")}</option>'
+    for code,(name,price) in zip(package_ids,offers['index'],strict=True))
 urls=[]
 for slug,(label,title,desc) in pages.items():
     url=base+('' if slug=='index' else slug+'.html')
@@ -47,7 +54,7 @@ for slug,(label,title,desc) in pages.items():
     if slug!='404':
         urls.append(url)
         meta=f'<meta name="robots" content="max-image-preview:large"><link rel="canonical" href="{url}"><meta property="og:url" content="{url}">'
-    title=escape(title+' | '+brand)
+    title=escape(title if slug in ('index','leistungen','fotospiegel-mieten') else title+' | '+brand)
     nav=''.join('<a '+('aria-current="page" ' if key==slug else 'class="active" ' if name==label else '')+f'href="{key+".html" if key!="index" else "/"}">{name}</a>' for key,(name,*_) in list(pages.items())[:7])
     schema={'@context':'https://schema.org','@graph':[business,{'@type':'WebPage','url':url,'name':pages[slug][1],'about':{'@id':business['@id']}}]}
     if slug!='404':
@@ -64,6 +71,12 @@ for slug,(label,title,desc) in pages.items():
         body=body.replace('{{'+key+'}}',fragment)
     body=re.sub(r'{{offer:([^}]+)}}', lambda m: package_offer(m, slug=='index'), body)
     intro_style='<style>\n.index .intro img{object-position:center 72%;opacity:.84;mask-image:linear-gradient(90deg,transparent,#0002 25%,black 64%)}\n@media(max-width:1050px){.index .intro img{mask-image:linear-gradient(90deg,transparent,#0002 52%,black 93%)}}\n@media(max-width:800px){.index .intro img{mask-image:linear-gradient(transparent,#0002 29%,black 55%)}}\n</style>\n' if slug=='index' else ''
+    if slug=='fotospiegel-mieten':
+        schema['@graph'].append({'@type':'FAQPage','@id':url+'#fragen','isPartOf':{'@id':url},'mainEntity':[
+            {'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in questions]})
+    schema['@graph'][1]['@id']=url
+    if slug in share_images:
+        schema['@graph'][1]['primaryImageOfPage']={'@type':'ImageObject','url':base+('startseite-fotobox.webp' if slug=='index' else share_images[slug])}
     preview=base+share_images.get(slug,'header-produkte.webp')
     preview_meta=''
     if slug=='index':

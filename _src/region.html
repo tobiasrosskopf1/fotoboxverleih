@@ -1,10 +1,17 @@
-<section class="wrap center region">
-  <small>Regional für dich unterwegs</small>
-  <h2>Fotobox mieten in deiner Nähe</h2>
-  <p>Von Titting-Altdorf aus bin ich vor allem im Umkreis von rund 30 Kilometern unterwegs. Ich liefere auch nach Ingolstadt und in die umliegenden Ortschaften.</p>
-  <div class="places">
-    <a href="fotobox-eichstaett.html">Fotobox Eichstätt</a><span>Beilngries</span><span>Greding</span><span>Titting</span><span>Ingolstadt</span><span>Kinding</span><span>Kipfenberg</span><span>Denkendorf</span>
-  </div>
-  <p>Dein Ort fehlt? Schick mir die Adresse deiner Feier. Ich prüfe den Termin und berechne die Fahrtkosten für dich.</p>
-  <a class="btn" href="kontakt.html">Verfügbarkeit anfragen</a>
+<section class="wrap center region" id="liefergebiet">
+  <small>Unterwegs ab Titting-Altdorf</small>
+  <h2>Fotobox und Fotospiegel in deiner Nähe</h2>
+  <p>Ich liefere vor allem im Umkreis von rund 30 km um Titting. Auch für deine Feier in Ingolstadt kannst du mich anfragen. Wähle deinen Veranstaltungsort aus, dann ist er im Formular schon eingetragen.</p>
+  <div class="places">{{places}}</div>
+  <p>Für Aufbau und Abholung fahre ich die Strecke viermal. Bei 0,40 € pro gefahrenem Kilometer kosten zum Beispiel 15 km einfache Strecke insgesamt 24 € Fahrtkosten. <a href="fotobox-eichstaett.html">Preisbeispiel für Eichstätt ansehen</a></p>
+  <details id="kosten" hidden>
+    <summary>Paketpreis mit Fahrtkosten berechnen</summary>
+    <div class="estimate">
+      <label>Paket<select id="tarif">{{prices}}</select></label>
+      <label>Einfache Strecke ab Titting-Altdorf (km)<input id="strecke" type="number" step="0.1" min="0" inputmode="decimal" placeholder="z. B. 15"></label>
+    </div>
+    <output for="tarif strecke" aria-live="polite"></output>
+    <a class="btn" href="kontakt.html?p=digital#contactForm">Dieses Paket anfragen</a>
+  </details>
+  <a href="kontakt.html#contactForm">Dein Ort fehlt? Hier anfragen →</a>
 </section>
