@@ -38,8 +38,6 @@ if (form) {
   form.addEventListener('change', updatePackage);
   form.addEventListener('reset', () => setTimeout(updatePackage, 0));
   updatePackage();
-  const town = params.get('ort');
-  if (town && /^[\p{L} .-]{1,60}$/u.test(town)) form.elements.ort.value = town;
   const now = new Date();
   form.elements.datum.min = new Date(now - now.getTimezoneOffset()*60000).toISOString().slice(0,10);
   const statusText = form.querySelector('[role=status]');
