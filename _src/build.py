@@ -65,6 +65,14 @@ share_images={'fotobox-extras':'hexagon-traubogen.webp','fotobox-ingolstadt':'fo
               'fotospiegel-mieten':'fotospiegel-gruppenfoto.webp'}
 questions=json.loads(Path('_src/fragen.json').read_text())
 sections['faq']=''.join(f'<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q,a in questions)
+local_pages = {'Eichstätt': 'fotobox-eichstaett.html', 'Ingolstadt': 'fotobox-ingolstadt.html'}
+places = []
+for town in business['areaServed']:
+    label = escape(town)
+    if town in local_pages:
+        label = f'<a href="{local_pages[town]}">{label}</a>'
+    places.append(f'<li>{label}</li>')
+sections['places'] = ''.join(places)
 urls=[]
 for slug,(label,title,desc) in pages.items():
     url=base+('' if slug=='index' else slug+'.html')
@@ -79,6 +87,21 @@ for slug,(label,title,desc) in pages.items():
         website={'@type':'WebSite','@id':base+'#website','url':base,'name':brand,'publisher':{'@id':business['@id']}}
         schema['@graph'][1].update(isPartOf={'@id':website['@id']},inLanguage='de-DE',description=desc)
         schema['@graph'].append(website)
+    if slug == 'audio-gaestebuch-mieten':
+        for model, anchor, image in [
+            ('Audio-Gästebuch', 'audio', 'audio-gaestebuch.webp'),
+            ('Video-Gästebuch', 'audio-video', 'video-gaestebuch.webp'),
+        ]:
+            schema['@graph'].append({
+                '@type': 'Service',
+                '@id': f'{url}#{anchor}-einzelmiete',
+                'name': f'{model} einzeln mieten',
+                'serviceType': 'Gästetelefon-Verleih',
+                'image': base + image,
+                'url': f'{url}#{anchor}',
+                'provider': {'@id': business['@id']},
+                'areaServed': business['areaServed'],
+            })
     for name, price, anchor in offers.get(slug, []):
         schema['@graph'].append({
             '@type': 'Service',

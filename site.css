@@ -280,3 +280,32 @@ footer .instagram{display:inline-flex;align-items:center;gap:.85em;margin-top:8p
 @media(max-width:360px){
   .plans .offer .ask{position:static;transform:none}
 }
+
+.places {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:.55em;
+  max-width:49em;
+  list-style:none;
+  padding:0;
+  margin:1.6em auto;
+}
+.places li {
+  border:1px solid var(--line);
+  background:#fffefa;
+  border-radius:2em;
+  font-size:.92em;
+  padding:.55em 1em;
+}
+.places a {
+  color:inherit;
+  text-decoration-color:#af8c53;
+  text-underline-offset:.2em;
+  padding:.55em 1em;
+  margin:-.55em -1em;
+  display:block;
+}
+.places a:is(:hover,:focus-visible) {color:var(--gold)}
+#gaestebuecher .duo img {object-fit:contain;background:#f2ebe1;border-radius:12px}
+#gaestebuecher .btn {white-space:normal;text-align:center}
