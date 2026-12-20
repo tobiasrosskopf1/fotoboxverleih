@@ -1,6 +1,7 @@
 """Run python3 _src/build.py in the repository root before committing."""
 from pathlib import Path
 import json
+import re
 from hashlib import sha256
 from html import escape
 
@@ -24,6 +25,16 @@ offers['leistungen'] += offers['fotospiegel-mieten']
 offers['index'] = offers['leistungen']
 business.update(logo=base+'kamera.svg',sameAs=['https://www.instagram.com/paparossi_photobooth/'])
 towns='Titting · Eichstätt · Beilngries · Greding · Ingolstadt und Umgebung'
+def package_offer(match, home):
+    choice, label, name, price = match.group(1).split('|')
+    inquiry = f'<a href="kontakt.html?p={choice}#contactForm" aria-label="{label}">'
+    button = '<span class="ask">Anfragen <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>'
+    if not home:
+        return f'{inquiry}<span>{name}<strong>{price}</strong></span>{button}</a>'
+    page = 'leistungen.html' if name == 'Fotobox' else 'fotospiegel-mieten.html'
+    return (f'<div class="offer"><a class="product" href="{page}">{name}</a>'
+            f'{inquiry}<strong>{price}</strong>{button}</a></div>')
+
 sections={'contact':contact, 'towns':towns, 'plans':Path('_src/pakete.html').read_text(),
           'region':Path('_src/region.html').read_text()}
 css_version=sha256(Path('site.css').read_bytes()).hexdigest()[:10]
@@ -51,6 +62,7 @@ for slug,(label,title,desc) in pages.items():
     body=Path('_src/'+slug+'.html').read_text()
     for key, fragment in sections.items():
         body=body.replace('{{'+key+'}}',fragment)
+    body=re.sub(r'{{offer:([^}]+)}}', lambda m: package_offer(m, slug=='index'), body)
     intro_style='<style>\n.index .intro img{object-position:center 72%;opacity:.84;mask-image:linear-gradient(90deg,transparent,#0002 25%,black 64%)}\n@media(max-width:1050px){.index .intro img{mask-image:linear-gradient(90deg,transparent,#0002 52%,black 93%)}}\n@media(max-width:800px){.index .intro img{mask-image:linear-gradient(transparent,#0002 29%,black 55%)}}\n</style>\n' if slug=='index' else ''
     preview=base+share_images.get(slug,'header-produkte.webp')
     preview_meta=''

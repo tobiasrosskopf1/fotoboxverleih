@@ -271,3 +271,15 @@ footer .instagram{display:inline-flex;align-items:center;gap:.85em;margin-top:8p
 }
 @media(hover:none){.ig-icon:before{opacity:1}.ig-icon{color:#191919}}
 @media(max-width:355px){.ig-arrow{display:none}}
+
+/* Separate product details from the price and enquiry link. */
+.plans .offer{position:relative;border-top:1px solid var(--line);padding:.55em 0}
+.plans .offer:first-of-type{margin-top:auto}
+.plans .offer a{border:0;margin:0;padding:0}
+.plans .offer .product{display:inline-flex;width:fit-content;font-size:1.04em;min-height:2em;color:#805719;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#c4a471}
+.plans .offer .product::after{content:"";width:.43em;height:.43em;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.plans .offer .product:is(:hover,:focus-visible){color:var(--ink);text-decoration-color:currentColor}
+.plans .offer .ask{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+@media(max-width:360px){
+  .plans .offer .ask{position:static;transform:none}
+}
