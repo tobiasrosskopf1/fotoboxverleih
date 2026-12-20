@@ -16,7 +16,7 @@ pages={
 'fotobox-extras':('Zubehör','Candy-Bar, Traubogen & Sofortbildkamera mieten','Preise und Fotos für Candy-Bar, Fotohintergründe, Fotoaufgaben, Neonschilder und Sofortbildkamera. Wähle dein Drucklayout aus der PDF-Übersicht.'),
 'persoenliches':('Persönliches','Tobias Roßkopf aus Titting','Wer bringt die Fotobox zu deiner Feier? Ich bin Tobias und kümmere mich von der Planung bis zum Abbau persönlich um deine Fotobox.'),
 'kontakt':('Kontakt','Wunschtermin anfragen','Frag Tobias nach einem freien Termin für Fotobox, Fotospiegel, Gästebuch oder Zubehör. Per Formular, Telefon oder E-Mail.'),
-'fotobox-eichstaett':('Fotobox','Fotobox mieten in Eichstätt ab 179 €','Plane deine Feier in Eichstätt mit konkreten Fahrtkosten, Platzbedarf, Druckformaten und Tipps zum Aufbau für private Feiern und Firmenveranstaltungen.'),
+'fotobox-eichstaett':('Fotobox','Fotobox mieten in Eichstätt ab 179 €','Plane deine Feier in Eichstätt mit Tipps zu Platzbedarf, Druckformaten und Aufbau für private Feiern und Firmenveranstaltungen.'),
 'rechtliches':('Rechtliches','Impressum, Datenschutz und AGB','Anbieterinformationen, Datenschutzerklärung und Mietbedingungen für den Fotoboxverleih von Tobias Roßkopf in Titting.'),
 '404':('','Seite nicht gefunden','Zurück zum Fotoboxverleih Roßkopf.')}
 contact='<a href="mailto:info@fotoboxverleih-rosskopf.de">info@fotoboxverleih-rosskopf.de</a><a href="tel:+4915228494252">+49 1522 8494252</a>'
@@ -44,9 +44,6 @@ share_images={'index':'social-preview-fotoboxverleih-rosskopf.jpg','leistungen':
 questions=json.loads(Path('_src/fragen.json').read_text())
 sections['faq']=''.join(f'<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q,a in questions)
 sections['places']=''.join(f'<a href="kontakt.html?ort={quote(t)}#contactForm">{escape(t)}</a>' for t in business['areaServed'])
-package_ids=['digital','klassik','premium','spiegel','spiegel-klassik','spiegel-komplett']
-sections['prices']=''.join(f'<option value="{code}" data-price="{price}">{name.removesuffix(" mit Sofortdruck")}</option>'
-    for code,(name,price) in zip(package_ids,offers['index'],strict=True))
 urls=[]
 for slug,(label,title,desc) in pages.items():
     url=base+('' if slug=='index' else slug+'.html')

@@ -63,24 +63,3 @@ if (form) {
     }
   };
 }
-
-const calculator = document.querySelector('#kosten');
-if (calculator) {
-  const tariff = calculator.querySelector('#tarif');
-  const distance = calculator.querySelector('#strecke');
-  const total = calculator.querySelector('output');
-  const request = calculator.querySelector('a');
-  const eur = new Intl.NumberFormat('de-DE', {style:'currency',currency:'EUR'});
-  function estimate() {
-    const km = distance.valueAsNumber;
-    const cost = Number(tariff.selectedOptions[0].dataset.price);
-    request.href = 'kontakt.html?p=' + tariff.value + '#contactForm';
-    const travel = Math.round(km * 4 * 40) / 100;
-    total.textContent = !distance.validity.valid || !Number.isFinite(travel)
-      ? eur.format(cost) + ' Paketpreis. Gib die einfache Strecke in Kilometern ein.'
-      : eur.format(cost) + ' + ' + eur.format(travel) + ' Fahrtkosten = ca. ' + eur.format(cost + travel) + ' ohne weitere Extras.';
-  }
-  calculator.hidden = false;
-  calculator.addEventListener('input', estimate);
-  estimate();
-}
