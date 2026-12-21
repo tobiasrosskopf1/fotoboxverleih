@@ -63,7 +63,8 @@ def package_offer(match, home):
             f'{inquiry}<strong>{price}</strong>{button}</a></div>')
 
 sections={'contact':contact, 'towns':towns, 'plans':Path('_src/pakete.html').read_text(),
-          'region':Path('_src/region.html').read_text()}
+          'region':Path('_src/region.html').read_text(),
+          'included':Path('_src/inklusive.html').read_text()}
 css_version=sha256(Path('site.css').read_bytes()).hexdigest()[:10]
 share_images={'fotobox-extras':'hexagon-traubogen.webp','fotobox-ingolstadt':'fotobox-komplettsetup-sofortdruck.webp','index':'social-preview-fotoboxverleih-rosskopf.jpg','leistungen':'fotoboxen-1450.webp','audio-gaestebuch-mieten':'video-gaestebuch.webp',
               'fotospiegel-mieten':'fotospiegel-gruppenfoto.webp'}
