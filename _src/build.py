@@ -8,20 +8,20 @@ from html import escape
 base='https://www.fotoboxverleih-rosskopf.de/'
 brand='Fotoboxverleih Roßkopf'
 pages={
-'index':('Startseite', 'Fotobox & Fotospiegel mieten in Titting | Paparossi', 'Fotobox ab 179 € oder Fotospiegel ab 229 € aus Titting für Eichstätt, Beilngries und Umgebung. Auf- und Abbau inklusive. Frag deinen Termin an.'),
+'index':('Startseite', 'Fotobox mieten: Eichstätt, Beilngries & Greding | Roßkopf', 'Fotobox ab 179 €, Fotospiegel ab 229 € für Eichstätt, Beilngries und Greding. Auf- und Abbau inklusive, Sofortdruck auf Wunsch. Termin anfragen.'),
 'leistungen':('Fotobox', 'Fotobox mieten mit Sofortdruck & Fotostreifen | Roßkopf', 'Vergleiche Digital, Klassik und Komplettpaket. Für 299 € bekommst du 350 Ausdrucke mit eigenem Layout. Inklusive Aufbau, Galerie und telefonischem Support.'),
 'fotospiegel-mieten':('Fotospiegel', 'Fotospiegel mieten ab 229 € | Magic Mirror aus Titting', 'Dein beleuchteter Fotospiegel für Hochzeit und Firmenfeier rund um Eichstätt und Beilngries. Mit Sofortdruck ab 349 €. Vergleiche die drei Pakete.'),
 'audio-gaestebuch-mieten':('Gästebücher', 'Audio-Gästebuch mieten | Gästetelefon aus Titting', 'Hochzeitstelefon mit persönlicher Ansage und MP3-Download. Für 40 € zur Fotobox oder einzeln auf Anfrage. Selbstabholung in Titting möglich.'),
 'fotobox-extras':('Zubehör', 'Candy-Bar, Traubogen & Fotobox-Zubehör mieten | Titting', 'Candy-Bar für 45 € und Traubogen für 50 € auch einzeln mieten. Entdecke Fotohintergründe, Holzrequisiten und Fotoaufgaben für deine Feier.'),
 'persoenliches':('Persönliches', 'Tobias Roßkopf aus Titting | Fotoboxverleih Roßkopf', 'Wer bringt die Fotobox zu deiner Feier? Ich bin Tobias und kümmere mich von der Planung bis zum Abbau persönlich um deine Fotobox.'),
 'kontakt':('Kontakt','Wunschtermin anfragen','Frag Tobias nach einem freien Termin für Fotobox, Fotospiegel, Gästebuch oder Zubehör. Per Formular, Telefon oder E-Mail.'),
-'fotobox-ingolstadt':('Fotobox', 'Fotobox mieten in Ingolstadt ab 179 € | Paparossi', 'Fotobox oder Fotospiegel für Ingolstadt und die umliegenden Orte. Bisherige Einsätze zum Beispiel im Sepparee, bei Trögl und in der Goaßstoi. Mit Sofortdruck ab 299 €.'),
-'fotobox-eichstaett':('Fotobox', 'Fotobox mieten in Eichstätt ab 179 € | Paparossi', 'Fotobox oder Fotospiegel für Eichstätt und die umliegenden Orte. Bisherige Einsätze zum Beispiel in der Ziegelhütte und im Sportheim des VfB Eichstätt. Mit Sofortdruck ab 299 €.'),
+'fotobox-ingolstadt':('Fotobox', 'Fotobox mieten in Ingolstadt ab 179 € | Roßkopf', 'Fotobox oder Fotospiegel für Ingolstadt und die umliegenden Orte. Bisherige Einsätze zum Beispiel im Sepparee, bei der Gärtnerei Trögl und in der Goaßstoi. Mit Sofortdruck ab 299 €.'),
+'fotobox-eichstaett':('Fotobox', 'Fotobox mieten in Eichstätt ab 179 € | Roßkopf', 'Fotobox ab 179 €, mit 350 Ausdrucken 299 €. Persönlicher Auf- und Abbau in Eichstätt, bereits im Einsatz in der Ziegelhütte und beim VfB Eichstätt.'),
 'rechtliches':('Rechtliches','Impressum, Datenschutz und AGB','Anbieterinformationen, Datenschutzerklärung und Mietbedingungen für den Fotoboxverleih von Tobias Roßkopf in Titting.'),
-'fotobox-beilngries':('Fotobox', 'Fotobox mieten in Beilngries ab 179 € | Paparossi', 'Fotobox oder Fotospiegel für Beilngries und die umliegenden Orte. Bisherige Einsätze zum Beispiel bei Herrler Gourmet und im Gasthof Euringer. Mit Sofortdruck ab 299 €.'),
-'fotobox-greding':('Fotobox', 'Fotobox mieten in Greding ab 179 € | Paparossi', 'Fotobox oder Fotospiegel für Greding und die umliegenden Orte. Bisherige Einsätze zum Beispiel im Bleimer Schloß. Mit Sofortdruck ab 299 €.'),
-'fotobox-hochzeit':('Fotobox', 'Fotobox oder Fotospiegel zur Hochzeit | Paparossi', 'Fotobox oder Magic Mirror zur Hochzeit mieten. Zwei Fotostreifen mit Namen und Datum, dazu auf Wunsch ein Gästetelefon. Lieferung ab Titting.'),
-'video-gaestebuch-mieten':('Gästebücher', 'Video-Gästebuch mieten | Paparossi', 'Videotelefon für Hochzeit oder Geburtstag mit eigener Videobegrüßung und Audiofunktion. Einzeln abholen oder für 60 € zur Fotobox buchen.'),
+'fotobox-beilngries':('Fotobox', 'Fotobox mieten in Beilngries ab 179 € | Roßkopf', 'Fotobox ab 179 €, mit 350 Ausdrucken 299 €. Persönlicher Auf- und Abbau in Beilngries, bereits im Einsatz bei Herrler Gourmet und Euringer in Paulushofen.'),
+'fotobox-greding':('Fotobox', 'Fotobox mieten in Greding ab 179 € | Roßkopf', 'Fotobox ab 179 €, mit 350 Ausdrucken 299 €. Persönlicher Auf- und Abbau in Greding, bereits im Einsatz im Bleimer Schloß. Frag deinen Termin an.'),
+'fotobox-hochzeit':('Fotobox', 'Fotobox oder Fotospiegel zur Hochzeit | Roßkopf', 'Fotobox oder Magic Mirror zur Hochzeit mieten. Zwei Fotostreifen mit Namen und Datum, dazu auf Wunsch ein Gästetelefon. Lieferung ab Titting.'),
+'video-gaestebuch-mieten':('Gästebücher', 'Video-Gästebuch mieten | Roßkopf', 'Videotelefon für Hochzeit oder Geburtstag mit eigener Videobegrüßung und Audiofunktion. Einzeln abholen oder für 60 € zur Fotobox buchen.'),
 '404':('','Seite nicht gefunden','Zurück zum Fotoboxverleih Roßkopf.')}
 contact='<a href="mailto:info@fotoboxverleih-rosskopf.de">info@fotoboxverleih-rosskopf.de</a><a href="tel:+4915228494252">+49 1522 8494252</a>'
 business={'@type':'LocalBusiness','@id':base+'#verleih','name':brand,'url':base,'telephone':'+4915228494252','email':'info@fotoboxverleih-rosskopf.de','image':base+'startseite-fotobox.webp','alternateName':'Paparossi Fotobox','address':{'@type':'PostalAddress','streetAddress':'Dr.-Kurz-Platz 5','postalCode':'85135','addressLocality':'Titting','addressCountry':'DE'},'areaServed':['Titting','Eichstätt','Beilngries','Greding','Ingolstadt','Kinding','Kipfenberg','Denkendorf','Thalmässing','Hilpoltstein','Weißenburg in Bayern','Berching']}
@@ -66,10 +66,10 @@ sections={'contact':contact, 'towns':towns, 'plans':Path('_src/pakete.html').rea
           'region':Path('_src/region.html').read_text(),
           'included':Path('_src/inklusive.html').read_text()}
 css_version=sha256(Path('site.css').read_bytes()).hexdigest()[:10]
-share_images={'fotobox-extras':'hexagon-traubogen.webp','fotobox-ingolstadt':'fotobox-komplettsetup-sofortdruck.webp','index':'social-preview-fotoboxverleih-rosskopf.jpg','leistungen':'fotoboxen-1450.webp','audio-gaestebuch-mieten':'video-gaestebuch.webp',
+share_images={'fotobox-extras':'hexagon-traubogen.webp','fotobox-ingolstadt':'fotobox-ingolstadt-gaertnerei-troegl.webp','index':'social-preview-fotoboxverleih-rosskopf.jpg','leistungen':'fotoboxen-1450.webp','audio-gaestebuch-mieten':'video-gaestebuch.webp',
               'fotospiegel-mieten':'fotospiegel-gruppenfoto.webp'}
 services={'fotobox-ingolstadt': ['Fotobox mieten in Ingolstadt', 'Ingolstadt'], 'fotobox-eichstaett': ['Fotobox mieten in Eichstätt', 'Eichstätt'], 'fotobox-beilngries': ['Fotobox mieten in Beilngries', 'Beilngries'], 'fotobox-greding': ['Fotobox mieten in Greding', 'Greding'], 'fotobox-hochzeit': ['Fotobox oder Fotospiegel zur Hochzeit', None], 'video-gaestebuch-mieten': ['Video-Gästebuch mieten', None]}
-share_images.update({'fotobox-ingolstadt': 'fotobox-komplettsetup-sofortdruck.webp', 'fotobox-eichstaett': 'fotobox-komplettsetup-sofortdruck.webp', 'fotobox-beilngries': 'fotobox-hochzeit-impressionen.webp', 'fotobox-greding': 'fotobox-komplettsetup-sofortdruck.webp', 'fotobox-hochzeit': 'fotobox-hochzeit-impressionen.webp', 'video-gaestebuch-mieten': 'video-gaestebuch.webp'})
+share_images.update({'fotobox-ingolstadt': 'fotobox-ingolstadt-gaertnerei-troegl.webp', 'fotobox-eichstaett': 'fotobox-komplettsetup-sofortdruck.webp', 'fotobox-beilngries': 'fotobox-beilngries-paulushofen-landgasthof-euringer.webp', 'fotobox-greding': 'fotobox-greding-bleimer-schloss-komplettaufbau.webp', 'fotobox-hochzeit': 'fotobox-hochzeit-impressionen.webp', 'video-gaestebuch-mieten': 'video-gaestebuch.webp'})
 share_images['audio-gaestebuch-mieten']='audio-gaestebuch.webp'
 questions=json.loads(Path('_src/fragen.json').read_text())
 sections['faq']=''.join(f'<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q,a in questions)
