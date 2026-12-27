@@ -4,7 +4,15 @@ Diese Ergänzung lässt die bestehende GitHub-Pages-Website und deren unverbindl
 
 ## Status
 
-Vorbereitet und lokal getestet. Cloudflare- und Resend-Konten sind inzwischen eingerichtet; die Domainverifizierung bei Resend wurde bestätigt. Der erste Build des Buchungs-Workers mit dem richtigen Branch und Projektverzeichnis steht noch aus. Noch kein echter E-Mail-Versand getestet. `BOOKING_ENABLED` bleibt ausdrücklich `false`. Vor einer Aktivierung fehlen Secrets, die Prüfung der Vertragsunterlagen und die Ergänzung der Datenschutzhinweise.
+Der Admin-Zugang zum bereitgestellten Worker wurde vom Nutzer erfolgreich getestet; die drei Secrets sind nach Nutzerangabe hinterlegt. Die bestehenden AGB sind noch nicht rechtlich geprüft. Deshalb bleibt `BOOKING_ENABLED=false`, während `TEST_MODE=true` ausschließlich unverbindliche Tests an `OWNER_EMAIL` erlaubt. Noch kein echter E-Mail-Versand vom Nutzer bestätigt.
+
+## Aktueller Testbetrieb
+
+- Unter `/admin` nur Beispieldaten verwenden; die E-Mail-Adresse ist auf `info@fotoboxverleih-rosskopf.de` festgelegt und serverseitig auf `OWNER_EMAIL` beschränkt.
+- Testlink erstellen und selbst öffnen. Die Seite zeigt „TESTMODUS – KEINE BUCHUNG“ und den Button „Unverbindlichen Test senden“.
+- Der Versand geht nur an das eigene Postfach, ohne Kundenempfänger oder BCC-Duplikat. Betreff und Inhalt kennzeichnen den Test, ein Vertragsanhang wird nicht versandt.
+- Testlinks können nicht im Live-Modus angenommen werden; ebenso sind Live-Links im Testmodus gesperrt.
+- Späterer Live-Betrieb benötigt ausdrücklich `TEST_MODE=false` und `BOOKING_ENABLED=true` sowie die unten beschriebene Prüfung und Vervollständigung der Vertragsunterlagen.
 
 Für Cloudflare Workers Builds: Production branch `booking/cloudflare-resend-ohne-datenbank`, Root directory `booking-worker`, Build command leer, Deploy command `npx wrangler@4 deploy`. Änderungen auf diesem Branch lösen nach korrekt gespeicherter Git-Verknüpfung einen neuen Build aus.
 

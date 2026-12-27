@@ -64,6 +64,11 @@ export function makeOffer(input) {
 }
 export const summary = o => `Anbieter: Tobias Roßkopf, Fotoboxverleih Roßkopf\nDr.-Kurz-Platz 5, 85135 Titting, Deutschland\nTelefon: +49 1522 8494252\nE-Mail: info@fotoboxverleih-rosskopf.de\n\nAngebotsnummer: ${o.id}\nKunde: ${o.name}\nE-Mail: ${o.email}\nRechnungsanschrift: ${o.address}\nVeranstaltung: ${o.date}\nOrt: ${o.venue}\n\nLeistungen einschließlich Zubehör und Druckumfang:\n${o.service}\n\nMietzeit, Lieferung und Abholung:\n${o.timing}\n\nGesamtpreis der vereinbarten festen Leistungen einschließlich Fahrtkosten: ${(o.price / 100).toFixed(2).replace('.', ',')} EUR\nZusätzliche verbrauchsabhängige Entgelte fallen nur an, soweit sie oben ausdrücklich mit ihren Berechnungsgrundlagen aufgeführt sind.\nGemäß § 19 UStG wird keine Umsatzsteuer berechnet.\n\nZahlung und Fälligkeit:\n${o.payment}\n\nAnnahme möglich bis: ${new Date(o.expires).toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })} (Europe/Berlin)\n\nVertragsschluss: Dieses Angebot ist innerhalb seiner Gültigkeit verbindlich. Mit Klick auf „Zahlungspflichtig bestellen“ nimmst du es an. Die anschließende E-Mail dokumentiert den Vertrag.\nAGB-Version: ${o.version}`;
 
+const TEST_TERMS = 'TESTMODUS – KEINE BUCHUNG. Dieser Ablauf dient ausschließlich dem Funktionstest. Es entsteht keine Reservierung, kein Mietvertrag und keine Zahlungspflicht. Angezeigte Preise und Leistungen sind nur Beispieldaten.';
+export const displaySummary = offer => offer.testMode
+  ? TEST_TERMS + '\n\n' + summary(offer).replace(/Vertragsschluss:[^\n]*/u, 'Testabschluss: Der Button sendet ausschließlich eine Test-E-Mail.').replace(/AGB-Version:[^\n]*/u, 'AGB: Im Testmodus erfolgt keine Zustimmung zu einem Mietvertrag.')
+  : summary(offer);
+
 async function json(request) {
   if (!(request.headers.get('Content-Type') || '').startsWith('application/json')) bad('Bitte JSON senden.');
   const reader = request.body?.getReader();
@@ -105,42 +110,48 @@ export default {
       }
       if (request.method === 'GET') {
         if (url.pathname === '/app.js') return response(APP_JS, 200, 'text/javascript; charset=utf-8');
-        if (url.pathname === '/bedingungen.txt') return response(TERMS, 200, 'text/plain; charset=utf-8');
-        if (url.pathname === '/admin' || url.pathname === '/buchen') return response(page(url.pathname === '/admin'), 200, 'text/html; charset=utf-8');
+        if (url.pathname === '/bedingungen.txt') return response(env.TEST_MODE === 'true' ? TEST_TERMS : TERMS, 200, 'text/plain; charset=utf-8');
+        if (url.pathname === '/admin' || url.pathname === '/buchen') return response(page(url.pathname === '/admin', env.TEST_MODE === 'true'), 200, 'text/html; charset=utf-8');
         return response('Seite nicht gefunden.', 404, 'text/plain');
       }
       if (request.method !== 'POST') return response({ error: 'Methode nicht erlaubt.' }, 405);
-      if (env.BOOKING_ENABLED !== 'true') return response({ error: 'Die Buchung ist noch nicht freigeschaltet. Bitte kontaktiere Fotoboxverleih Roßkopf.' }, 503);
+      const testMode = env.TEST_MODE === 'true';
+      if (!testMode && env.BOOKING_ENABLED !== 'true') return response({ error: 'Die Buchung ist noch nicht freigeschaltet. Bitte kontaktiere Fotoboxverleih Roßkopf.' }, 503);
       if (!env.RESEND_API_KEY || !env.OWNER_EMAIL || !env.MAIL_FROM) return response({ error: 'Der E-Mail-Versand ist noch nicht eingerichtet.' }, 503);
       const input = await json(request);
       if (url.pathname === '/api/create') {
-        const offer = makeOffer(input);
-        return response({ link: url.origin + '/buchen#' + await seal(offer, env), summary: summary(offer) });
+        const offer = { ...makeOffer(testMode ? { ...input, email: env.OWNER_EMAIL } : input), testMode };
+        if (testMode && input.email?.trim().toLowerCase() !== env.OWNER_EMAIL.trim().toLowerCase()) bad('Im Testmodus ist nur die eigene Adresse ' + env.OWNER_EMAIL + ' erlaubt.');
+        return response({ link: url.origin + '/buchen#' + await seal(offer, env), summary: displaySummary(offer) });
       }
       if (url.pathname === '/api/offer') {
         const offer = await open(input.token, env);
-        return response({ summary: summary(offer), terms: TERMS, id: offer.id });
+        if (Boolean(offer.testMode) !== testMode) bad('Dieser Link gehört zu einem anderen Betriebsmodus. Bitte erstelle einen neuen Link.');
+        if (testMode && offer.email !== env.OWNER_EMAIL) bad('Testempfänger nicht erlaubt.');
+        return response({ summary: displaySummary(offer), terms: testMode ? TEST_TERMS : TERMS, id: offer.id });
       }
       if (url.pathname === '/api/book') {
         if (input.accepted !== true) bad('Bitte stimme den Vertragsbedingungen zu.');
         const offer = await open(input.token, env);
+        if (Boolean(offer.testMode) !== testMode) bad('Dieser Link gehört zu einem anderen Betriebsmodus. Bitte erstelle einen neuen Link.');
+        if (testMode && offer.email !== env.OWNER_EMAIL) bad('Testempfänger nicht erlaubt.');
         // Deterministic message and key: Resend suppresses retries for 24 hours.
         // Offer lifetime is at most 24 hours, so a valid link cannot outlive this window.
         const body = {
-          from: env.MAIL_FROM, to: [offer.email], bcc: [env.OWNER_EMAIL], reply_to: env.OWNER_EMAIL,
-          subject: `Buchungsbestätigung Fotoboxverleih Roßkopf – ${offer.id}`,
-          text: `Vielen Dank für deine verbindliche Buchung.\n\n${summary(offer)}\n\nDu hast die Vertragsbedingungen beim Bestellen akzeptiert. Diese sind unten und als Textdatei beigefügt. Bitte bewahre diese E-Mail auf.\n\n${TERMS}`,
-          attachments: [{ filename: `Vertragsbedingungen-${TERMS_VERSION}.txt`, content: btoa(String.fromCharCode(...enc.encode(TERMS))) }]
+          from: env.MAIL_FROM, to: [offer.email], ...(testMode ? {} : { bcc: [env.OWNER_EMAIL] }), reply_to: env.OWNER_EMAIL,
+          subject: `${testMode ? '[TEST – KEINE BUCHUNG] Testbestätigung' : 'Buchungsbestätigung'} Fotoboxverleih Roßkopf – ${offer.id}`,
+          text: `${testMode ? 'Unverbindlicher Funktionstest. Es entsteht keine Buchung, keine Reservierung und keine Zahlungspflicht.' : 'Vielen Dank für deine verbindliche Buchung.'}\n\n${displaySummary(offer)}\n\n${testMode ? 'Du hast ausschließlich einen unverbindlichen Test ausgelöst.' : 'Du hast die Vertragsbedingungen beim Bestellen akzeptiert. Diese sind unten und als Textdatei beigefügt. Bitte bewahre diese E-Mail auf.'}\n\n${testMode ? TEST_TERMS : TERMS}`,
+          attachments: testMode ? [] : [{ filename: `Vertragsbedingungen-${TERMS_VERSION}.txt`, content: btoa(String.fromCharCode(...enc.encode(TERMS))) }]
         };
         let result;
         try {
           result = await fetch('https://api.resend.com/emails', {
-            method: 'POST', headers: { 'Authorization': 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json', 'Idempotency-Key': 'booking/' + offer.id },
+            method: 'POST', headers: { 'Authorization': 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json', 'Idempotency-Key': (testMode ? 'test/' : 'booking/') + offer.id },
             body: JSON.stringify(body), signal: AbortSignal.timeout(15000)
           });
         } catch { return response({ error: 'Der Versand konnte nicht bestätigt werden. Bitte kontaktiere uns unter Angabe der Angebotsnummer. Eine erneute Übermittlung verwendet dieselbe Nummer.' }, 502); }
         if (!result.ok) return response({ error: 'Der E-Mail-Dienst hat den Versand nicht bestätigt. Bitte kontaktiere uns unter Angabe der Angebotsnummer.' }, 502);
-        return response({ message: 'Vielen Dank! Deine Annahme wurde übermittelt und die Bestätigungs-E-Mail zum Versand angenommen. Bitte prüfe auch deinen Spamordner.', id: offer.id });
+        return response({ message: testMode ? 'Der unverbindliche Test wurde zum E-Mail-Versand angenommen. Es wurde keine Buchung ausgelöst. Bitte prüfe dein Postfach und den Spamordner.' : 'Vielen Dank! Deine Annahme wurde übermittelt und die Bestätigungs-E-Mail zum Versand angenommen. Bitte prüfe auch deinen Spamordner.', id: offer.id });
       }
       return response({ error: 'Seite nicht gefunden.' }, 404);
     } catch (error) {

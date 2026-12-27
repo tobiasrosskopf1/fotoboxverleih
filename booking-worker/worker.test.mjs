@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker, { b64, seal, open, makeOffer } from './worker.mjs';
+import { page, APP_JS } from './ui.mjs';
 const env = {
   OFFER_KEY: b64(crypto.getRandomValues(new Uint8Array(32))),
   ADMIN_PASSWORD: 'test-password-with-at-least-24-characters',
@@ -18,6 +19,42 @@ test('encrypted offers roundtrip; tampered, expired and overlong-validity offers
   await assert.rejects(open((token[0] === 'A' ? 'B' : 'A') + token.slice(1), env));
   await assert.rejects(open(await seal({ ...offer, expires: Date.now() - 1 }, env), env));
   await assert.rejects(open(await seal({ ...offer, expires: offer.created + 86400001 }, env), env));
+});
+test('test mode permits only the owner and never upgrades a test link to live booking', async () => {
+  const testEnv = { ...env, BOOKING_ENABLED: 'false', TEST_MODE: 'true' };
+  assert.equal((await worker.fetch(req('/api/create', input, auth), testEnv)).status, 400);
+  const created = await worker.fetch(req('/api/create', { ...input, email: env.OWNER_EMAIL }, auth), testEnv);
+  assert.equal(created.status, 200);
+  const data = await created.json();
+  assert.match(data.summary, /TESTMODUS/);
+  assert.doesNotMatch(data.summary, /Dieses Angebot ist innerhalb seiner Gültigkeit verbindlich/);
+  const token = data.link.split('#')[1];
+  assert.equal((await worker.fetch(req('/api/book', { token, accepted: true }), env)).status, 400);
+  const liveToken = await seal(makeOffer(input), env);
+  assert.equal((await worker.fetch(req('/api/book', { token: liveToken, accepted: true }), testEnv)).status, 400);
+  const originalFetch = globalThis.fetch;
+  const sent = [];
+  globalThis.fetch = async (url, options) => {
+    sent.push(JSON.parse(options.body));
+    return new Response('{}', { status: 200 });
+  };
+  try {
+    const result = await worker.fetch(req('/api/book', { token, accepted: true }), testEnv);
+    assert.equal(result.status, 200);
+    assert.deepEqual(sent[0].to, [env.OWNER_EMAIL]);
+    assert.equal(sent[0].bcc, undefined);
+    assert.match(sent[0].subject, /TEST – KEINE BUCHUNG/);
+    assert.doesNotMatch(sent[0].text, /Vielen Dank für deine verbindliche Buchung|beim Bestellen akzeptiert/);
+    assert.deepEqual(sent[0].attachments, []);
+  } finally { globalThis.fetch = originalFetch; }
+});
+test('test pages are explicit and browser script parses', () => {
+  const customerPage = page(false, true);
+  assert.match(customerPage, /TESTMODUS – KEINE BUCHUNG/);
+  assert.match(customerPage, /Unverbindlichen Test senden/);
+  assert.doesNotMatch(customerPage, /Zahlungspflichtig bestellen|Ich akzeptiere die oben/);
+  assert.match(page(true, true), /readonly required/);
+  new Function(APP_JS);
 });
 test('admin, origin and input validation protect offer creation', async () => {
   assert.equal((await worker.fetch(req('/api/create', input), env)).status, 401);
