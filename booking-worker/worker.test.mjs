@@ -92,3 +92,23 @@ test('confirmation recipients, terms and idempotency stay deterministic across r
     assert.equal((await worker.fetch(req('/api/book', { token, accepted: true }), env)).status, 502);
   } finally { globalThis.fetch = originalFetch; }
 });
+
+test('photo permission is optional, explicit, personal and simulated in tests', async () => {
+  for (const mode of [true,false]) {
+    const html = page(false,mode);
+    assert.match(html, /id="photo" type="checkbox" autocomplete="off">/);
+    const config = {...env, TEST_MODE:String(mode)};
+    const original = globalThis.fetch;
+    try {
+      for (const photo of [undefined,false,'true',true]) {
+        const token = await seal({...makeOffer(input),email:env.OWNER_EMAIL,testMode:mode},config);
+        let mail;
+        globalThis.fetch = async (_,options) => { mail=JSON.parse(options.body); return new Response('{}'); };
+        const res=await worker.fetch(req('/api/book',{token,accepted:true,photo}),config);
+        assert.equal(res.status,200);
+        assert.match(mail.text,photo===true ? /Ja gewählt.*noch nicht freigegeben/ : /Keine Einwilligung erteilt/);
+        if(mode) assert.match(mail.text,/keine wirksame Fotofreigabe/);
+      }
+    } finally { globalThis.fetch=original; }
+  }
+});

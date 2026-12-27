@@ -1,5 +1,5 @@
 import { TERMS, TERMS_VERSION } from './terms.mjs';
-import { APP_JS, page } from './ui.mjs';
+import { APP_JS, page, PHOTO_TEXT, PHOTO_NOTE } from './ui.mjs';
 
 const enc = new TextEncoder();
 const dec = new TextDecoder('utf-8', { fatal: true });
@@ -137,10 +137,15 @@ export default {
         if (testMode && offer.email !== env.OWNER_EMAIL) bad('Testempfänger nicht erlaubt.');
         // Deterministic message and key: Resend suppresses retries for 24 hours.
         // Offer lifetime is at most 24 hours, so a valid link cannot outlive this window.
+        const photoRecord = [
+          testMode ? 'TEST – keine wirksame Fotofreigabe' : 'Freiwillige Fotofreigabe für die Website',
+          input.photo === true ? 'Ja gewählt – konkrete Bildauswahl noch nicht freigegeben.' : 'Keine Einwilligung erteilt.',
+          ...(input.photo === true ? [PHOTO_TEXT, PHOTO_NOTE] : [])
+        ].join('\n');
         const body = {
           from: env.MAIL_FROM, to: [offer.email], ...(testMode ? {} : { bcc: [env.OWNER_EMAIL] }), reply_to: env.OWNER_EMAIL,
           subject: `${testMode ? '[TEST – KEINE BUCHUNG] Testbestätigung' : 'Buchungsbestätigung'} Fotoboxverleih Roßkopf – ${offer.id}`,
-          text: `${testMode ? 'Unverbindlicher Funktionstest. Es entsteht keine Buchung, keine Reservierung und keine Zahlungspflicht.' : 'Vielen Dank für deine verbindliche Buchung.'}\n\n${displaySummary(offer)}\n\n${testMode ? 'Du hast ausschließlich einen unverbindlichen Test ausgelöst.' : 'Du hast die Vertragsbedingungen beim Bestellen akzeptiert. Diese sind unten und als Textdatei beigefügt. Bitte bewahre diese E-Mail auf.'}\n\n${testMode ? TEST_TERMS : TERMS}`,
+          text: `${testMode ? 'Unverbindlicher Funktionstest. Es entsteht keine Buchung, keine Reservierung und keine Zahlungspflicht.' : 'Vielen Dank für deine verbindliche Buchung.'}\n\n${displaySummary(offer)}\n\n${photoRecord}\n\n${testMode ? 'Du hast ausschließlich einen unverbindlichen Test ausgelöst.' : 'Du hast die Vertragsbedingungen beim Bestellen akzeptiert. Diese sind unten und als Textdatei beigefügt. Bitte bewahre diese E-Mail auf.'}\n\n${testMode ? TEST_TERMS : TERMS}`,
           attachments: testMode ? [] : [{ filename: `Vertragsbedingungen-${TERMS_VERSION}.txt`, content: btoa(String.fromCharCode(...enc.encode(TERMS))) }]
         };
         let result;
