@@ -34,5 +34,5 @@ Nichtzutreffendes bitte streichen.
 - Bei kurzfristigem Leistungsbeginn gesondertes ausdrückliches Verlangen und Kenntnis vom Erlöschen bei vollständiger Leistung dokumentieren. Keinen pauschalen Rechtsverzicht vorsehen.
 - Bei Digitalleistungen und gemischten Verträgen die passende Variante auswählen. Muster nach Anlagen 1 und 2 EGBGB abschließend prüfen.
 - Fotoverarbeitung der Gäste, Rolle des Veranstalters, Löschung auf Tablet, im Event Hub und in Sicherungen, OneDrive-Vertrag, WhatsApp-Kontaktsynchronisierung und Übermittlungsgarantien prüfen. Gäste vor Ort informieren.
-- Stornopauschalen mit typischen Ausfällen, ersparten Kosten und Ersatzvermietungen belegen. 80 % nicht vereinbart. Annahmezeit und Rechtefreigaben getrennt dokumentieren. Bei Werbewiderruf Bildverwendung stoppen und dokumentieren.
+- Stornopauschalen mit typischen Ausfällen, ersparten Kosten und Ersatzvermietungen belegen. Obergrenze 50 %. Annahmezeit und Rechtefreigaben getrennt dokumentieren. Bei Werbewiderruf Bildverwendung stoppen und dokumentieren.
 - Vor Livebetrieb AGB im Buchungs-Worker synchronisieren und neu versionieren. Dieses Dokument darf nicht unverändert als Kundeninformation verwendet werden.
