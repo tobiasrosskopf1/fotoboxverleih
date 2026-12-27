@@ -96,17 +96,21 @@ test('confirmation recipients, terms and idempotency stay deterministic across r
 test('photo permission is optional, explicit, personal and simulated in tests', async () => {
   for (const mode of [true,false]) {
     const html = page(false,mode);
-    assert.match(html, /id="photo" type="checkbox" autocomplete="off">/);
+    const boxes = html.match(/<input [^>]*name="channel"[^>]*>/g);
+    assert.equal(boxes.length,3);
+    for(const box of boxes) assert.doesNotMatch(box,/checked|required/);
     const config = {...env, TEST_MODE:String(mode)};
     const original = globalThis.fetch;
     try {
-      for (const photo of [undefined,false,'true',true]) {
+      for (const channels of [undefined,[],['instagram'],['website','google'],['website','instagram','google']]) {
         const token = await seal({...makeOffer(input),email:env.OWNER_EMAIL,testMode:mode},config);
         let mail;
         globalThis.fetch = async (_,options) => { mail=JSON.parse(options.body); return new Response('{}'); };
-        const res=await worker.fetch(req('/api/book',{token,accepted:true,photo}),config);
+        const res=await worker.fetch(req('/api/book',{token,accepted:true,channels}),config);
         assert.equal(res.status,200);
-        assert.match(mail.text,photo===true ? /Ja gewählt.*noch nicht freigegeben/ : /Keine Einwilligung erteilt/);
+        assert.match(mail.text,channels?.length ? /Ja gewählt.*noch nicht freigegeben/ : /Keine Einwilligung erteilt/);
+        for(const [id,label] of Object.entries({instagram:'Instagram (Meta)',website:'www.fotoboxverleih-rosskopf.de',google:'Google-Unternehmensprofil (Google)'}))
+          assert.ok(mail.text.includes(label + (channels?.includes(id) ? ' – Ja' : ' – Nein')));
         if(mode) assert.match(mail.text,/keine wirksame Fotofreigabe/);
       }
     } finally { globalThis.fetch=original; }

@@ -1,5 +1,6 @@
-export const PHOTO_TEXT = 'Ich bin volljährig und willige ein, dass Tobias Roßkopf ausgewählte Fotoboxbilder dieser Veranstaltung, auf denen ich selbst zu sehen bin, zur Werbung für den Fotoboxverleih auf www.fotoboxverleih-rosskopf.de veröffentlicht. Vor der Veröffentlichung gebe ich die konkreten Bilder nochmals frei.';
-export const PHOTO_NOTE = 'Die Wahl ist freiwillig und hat keinen Einfluss auf Preis oder Buchung. Sie gilt nur für dich persönlich. Weitere erkennbare Personen müssen selbst zustimmen. Die Website ist weltweit zugänglich. Dritte können Fotos kopieren. Du kannst jederzeit mit Wirkung für die Zukunft unter info@fotoboxverleih-rosskopf.de widerrufen. Wir entfernen die Bilder dann von unserer Website. Die bisherige rechtmäßige Nutzung bleibt unberührt.';
+export const CHANNELS = { website: 'www.fotoboxverleih-rosskopf.de', instagram: 'Instagram (Meta)', google: 'Google-Unternehmensprofil (Google)' };
+export const PHOTO_TEXT = 'Ich bin volljährig und willige ein, dass Tobias Roßkopf Fotoboxbilder dieser Veranstaltung, auf denen ich selbst zu sehen bin, zur Werbung für den Fotoboxverleih auf den von mir ausgewählten Kanälen veröffentlicht. Die konkreten Fotos gebe ich vorab nochmals frei.';
+export const PHOTO_NOTE = 'Jede Auswahl ist freiwillig und unabhängig von Preis und Buchung. Ohne Häkchen gibt es keine Freigabe. Alle anderen erkennbaren Personen entscheiden selbst. Die ausgewählten Plattformen erhalten die Fotos. Bilder sind weltweit sichtbar und können kopiert werden. Wir entfernen unsere Veröffentlichungen spätestens 30 Tage nach Bereitstellung der Aufnahmen. Widerruf jederzeit je Kanal für die Zukunft an info@fotoboxverleih-rosskopf.de. Die bisherige rechtmäßige Nutzung bleibt unberührt.';
 const fields = [
   ['name', 'Vor- und Nachname', 'text'], ['email', 'E-Mail-Adresse', 'email'],
   ['address', 'Rechnungsanschrift', 'textarea'], ['date', 'Veranstaltungsdatum', 'date'],
@@ -16,7 +17,8 @@ export function page(admin, testMode = false) {
   <h1>${admin ? 'Persönliches Angebot erstellen' : 'Deine Fotobox verbindlich buchen'}</h1>
   ${admin ? `<p>Vorher Geräte und Zubehör für den Termin prüfen und für die Angebotsfrist reservieren. Der Link ist 24 Stunden gültig. Daten werden im Link verschlüsselt, nicht in einer Datenbank gespeichert.</p><form id="create">${fields.map(([name, label, type]) => `<label for="${name}">${label}</label>${type === 'textarea' ? `<textarea id="${name}" name="${name}" required maxlength="${name === 'service' ? 4000 : name === 'address' || name === 'venue' ? 500 : 2000}"></textarea>` : `<input id="${name}" name="${name}" type="${type}" required maxlength="${name === 'name' ? 160 : name === 'email' ? 254 : 100}" ${name === 'price' ? 'inputmode="decimal" placeholder="z. B. 349,00"' : ''}>`}`).join('')}<button type="submit">Buchungslink erstellen</button></form><section id="result" hidden><h2>Buchungslink</h2><p>Nur an den vorgesehenen Kunden senden. Der Link ermöglicht die Annahme ohne zusätzliches Kundenkonto.</p><a id="link" rel="noreferrer"></a><pre id="summary"></pre></section>` : `<p>Bitte prüfe alle Angaben und die Vertragsbedingungen. Bei Änderungswünschen melde dich vor der Buchung bei uns.</p><section id="offer" hidden><h2>Dein persönliches Angebot</h2><pre id="summary"></pre><details><summary>Vertragsbedingungen lesen</summary><pre id="terms"></pre></details><p><a href="/bedingungen.txt" target="_blank" rel="noopener" download>Vertragsbedingungen herunterladen</a></p><form id="book"><fieldset style="border:1px solid #d5c9bb;border-radius:10px;margin:0 0 24px;min-width:0"><legend>Fotofreigabe · freiwillig</legend>
       ${testMode ? '<strong>Nur Simulation. Hier erteilst du keine Freigabe.</strong>' : ''}
-      <label><input id="photo" type="checkbox" autocomplete="off"> ${PHOTO_TEXT}</label>
+      <p>${PHOTO_TEXT}</p>
+      ${Object.entries(CHANNELS).map(([id,label]) => `<label><input type="checkbox" name="channel" value="${id}" autocomplete="off"> ${label}</label>`).join('')}
       <p class="small">${PHOTO_NOTE}</p></fieldset><label><input id="accepted" type="checkbox" required> Ich akzeptiere die oben angezeigten Vertragsbedingungen und bestelle die aufgeführten Leistungen zum angegebenen Gesamtpreis.</label><button type="submit">Zahlungspflichtig bestellen</button></form></section>`}
   <p id="status" role="status" aria-live="polite"></p><footer>Tobias Roßkopf · Dr.-Kurz-Platz 5 · 85135 Titting · Deutschland<br><a href="mailto:info@fotoboxverleih-rosskopf.de">info@fotoboxverleih-rosskopf.de</a> · Telefon: +49 1522 8494252<br><a href="https://www.fotoboxverleih-rosskopf.de/rechtliches.html">Impressum und Datenschutz</a> · <a href="https://www.fotoboxverleih-rosskopf.de/">Zur Website</a></footer></main></body></html>`;
   if (!testMode) return html;
@@ -43,6 +45,7 @@ async function post(path, body) {
   return data;
 }
 if (document.body.dataset.admin === 'true') {
+  $('payment').value = 'Bar bei Lieferung oder per Überweisung nach der Veranstaltung innerhalb von 14 Tagen nach Zugang der Rechnung.';
   $('create').addEventListener('submit', async event => {
     event.preventDefault();
     const button = event.submitter;
@@ -59,7 +62,8 @@ if (document.body.dataset.admin === 'true') {
     finally { button.disabled = false; }
   });
 } else {
-  $('photo').checked = false;
+  const channels = [...document.querySelectorAll('input[name="channel"]')];
+  channels.forEach(box => { box.checked = false; });
   const token = location.hash.slice(1);
   // Keep the offer out of URLs sent to servers, browser history and referrers.
   history.replaceState(null, '', '/buchen');
@@ -79,7 +83,7 @@ if (document.body.dataset.admin === 'true') {
     button.disabled = true;
     status(testMode ? 'Unverbindlicher Test wird gesendet …' : 'Deine Annahme wird übermittelt …');
     try {
-      const data = await post('/api/book', { token, accepted: $('accepted').checked, photo: $('photo').checked });
+      const data = await post('/api/book', { token, accepted: $('accepted').checked, channels: channels.filter(box => box.checked).map(box => box.value) });
       status(data.message + '\\nBuchungsnummer: ' + data.id);
       $('book').hidden = true;
     } catch (error) { status(error.message); button.disabled = false; }

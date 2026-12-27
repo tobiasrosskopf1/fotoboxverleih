@@ -1,5 +1,5 @@
 import { TERMS, TERMS_VERSION } from './terms.mjs';
-import { APP_JS, page, PHOTO_TEXT, PHOTO_NOTE } from './ui.mjs';
+import { APP_JS, page, CHANNELS, PHOTO_TEXT, PHOTO_NOTE } from './ui.mjs';
 
 const enc = new TextEncoder();
 const dec = new TextDecoder('utf-8', { fatal: true });
@@ -62,7 +62,7 @@ export function makeOffer(input) {
     payment: text(input.payment, 'Zahlung und Fälligkeit', 2000), price
   };
 }
-export const summary = o => `Anbieter: Tobias Roßkopf, Fotoboxverleih Roßkopf\nDr.-Kurz-Platz 5, 85135 Titting, Deutschland\nTelefon: +49 1522 8494252\nE-Mail: info@fotoboxverleih-rosskopf.de\n\nAngebotsnummer: ${o.id}\nKunde: ${o.name}\nE-Mail: ${o.email}\nRechnungsanschrift: ${o.address}\nVeranstaltung: ${o.date}\nOrt: ${o.venue}\n\nLeistungen einschließlich Zubehör und Druckumfang:\n${o.service}\n\nMietzeit, Lieferung und Abholung:\n${o.timing}\n\nGesamtpreis der vereinbarten festen Leistungen einschließlich Fahrtkosten: ${(o.price / 100).toFixed(2).replace('.', ',')} EUR\nZusätzliche verbrauchsabhängige Entgelte fallen nur an, soweit sie oben ausdrücklich mit ihren Berechnungsgrundlagen aufgeführt sind.\nGemäß § 19 UStG wird keine Umsatzsteuer berechnet.\n\nZahlung und Fälligkeit:\n${o.payment}\n\nAnnahme möglich bis: ${new Date(o.expires).toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })} (Europe/Berlin)\n\nVertragsschluss: Dieses Angebot ist innerhalb seiner Gültigkeit verbindlich. Mit Klick auf „Zahlungspflichtig bestellen“ nimmst du es an. Die anschließende E-Mail dokumentiert den Vertrag.\nAGB-Version: ${o.version}`;
+export const summary = o => `Anbieter: Tobias Roßkopf, Fotoboxverleih Roßkopf\nDr.-Kurz-Platz 5, 85135 Titting, Deutschland\nTelefon: +49 1522 8494252\nE-Mail: info@fotoboxverleih-rosskopf.de\n\nAngebotsnummer: ${o.id}\nKunde: ${o.name}\nE-Mail: ${o.email}\nRechnungsanschrift: ${o.address}\nVeranstaltung: ${o.date}\nOrt: ${o.venue}\n\nLeistungen einschließlich Zubehör und Druckumfang:\n${o.service}\n\nMietzeit, Lieferung und Abholung:\n${o.timing}\n\nGesamtpreis der vereinbarten festen Leistungen einschließlich Fahrtkosten: ${(o.price / 100).toFixed(2).replace('.', ',')} EUR\nZusätzliche verbrauchsabhängige Entgelte fallen nur an, soweit sie oben ausdrücklich mit ihren Berechnungsgrundlagen aufgeführt sind.\nGemäß § 19 UStG wird keine Umsatzsteuer berechnet.\n\nTelefonischer Support für alle Pakete während der vereinbarten Veranstaltungszeit.\n\nZahlung und Fälligkeit:\n${o.payment}\n\nAnnahme möglich bis: ${new Date(o.expires).toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })} (Europe/Berlin)\n\nVertragsschluss: Dieses Angebot ist innerhalb seiner Gültigkeit verbindlich. Mit Klick auf „Zahlungspflichtig bestellen“ nimmst du es an. Die anschließende E-Mail dokumentiert den Vertrag.\nAGB-Version: ${o.version}`;
 
 const TEST_TERMS = 'TESTMODUS – KEINE BUCHUNG. Dieser Ablauf dient ausschließlich dem Funktionstest. Es entsteht keine Reservierung, kein Mietvertrag und keine Zahlungspflicht. Angezeigte Preise und Leistungen sind nur Beispieldaten.';
 export const displaySummary = offer => offer.testMode
@@ -137,10 +137,13 @@ export default {
         if (testMode && offer.email !== env.OWNER_EMAIL) bad('Testempfänger nicht erlaubt.');
         // Deterministic message and key: Resend suppresses retries for 24 hours.
         // Offer lifetime is at most 24 hours, so a valid link cannot outlive this window.
+        const chosen = input.channels ?? [];
+        if (!Array.isArray(chosen) || chosen.some(k => typeof k !== 'string' || !Object.hasOwn(CHANNELS,k))) bad('Unbekannter Werbekanal.');
         const photoRecord = [
-          testMode ? 'TEST – keine wirksame Fotofreigabe' : 'Freiwillige Fotofreigabe für die Website',
-          input.photo === true ? 'Ja gewählt – konkrete Bildauswahl noch nicht freigegeben.' : 'Keine Einwilligung erteilt.',
-          ...(input.photo === true ? [PHOTO_TEXT, PHOTO_NOTE] : [])
+          testMode ? 'TEST – keine wirksame Fotofreigabe' : 'Freiwillige Fotofreigabe',
+          chosen.length > 0 ? 'Ja gewählt – konkrete Bildauswahl noch nicht freigegeben.' : 'Keine Einwilligung erteilt.',
+          ...Object.entries(CHANNELS).map(([id,label]) => label + (chosen.includes(id) ? ' – Ja' : ' – Nein')),
+          ...(chosen.length > 0 ? [PHOTO_TEXT, PHOTO_NOTE] : [])
         ].join('\n');
         const body = {
           from: env.MAIL_FROM, to: [offer.email], ...(testMode ? {} : { bcc: [env.OWNER_EMAIL] }), reply_to: env.OWNER_EMAIL,
