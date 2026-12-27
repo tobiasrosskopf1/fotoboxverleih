@@ -4,7 +4,9 @@ Diese Ergänzung lässt die bestehende GitHub-Pages-Website und deren unverbindl
 
 ## Status
 
-Vorbereitet, lokal getestet, noch nicht bei Cloudflare bereitgestellt und noch kein echter E-Mail-Versand getestet. `BOOKING_ENABLED` ist ausdrücklich `false`. Vor einer Aktivierung fehlen Konten, Domainverifizierung, Secrets, die Prüfung der Vertragsunterlagen und die Ergänzung der Datenschutzhinweise.
+Vorbereitet und lokal getestet. Cloudflare- und Resend-Konten sind inzwischen eingerichtet; die Domainverifizierung bei Resend wurde bestätigt. Der erste Build des Buchungs-Workers mit dem richtigen Branch und Projektverzeichnis steht noch aus. Noch kein echter E-Mail-Versand getestet. `BOOKING_ENABLED` bleibt ausdrücklich `false`. Vor einer Aktivierung fehlen Secrets, die Prüfung der Vertragsunterlagen und die Ergänzung der Datenschutzhinweise.
+
+Für Cloudflare Workers Builds: Production branch `booking/cloudflare-resend-ohne-datenbank`, Root directory `booking-worker`, Build command leer, Deploy command `npx wrangler@4 deploy`. Änderungen auf diesem Branch lösen nach korrekt gespeicherter Git-Verknüpfung einen neuen Build aus.
 
 ## Kostenrahmen
 
