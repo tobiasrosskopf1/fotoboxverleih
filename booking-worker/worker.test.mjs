@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import worker, { b64, seal, open, makeOffer } from './worker.mjs';
+const env = {
+  OFFER_KEY: b64(crypto.getRandomValues(new Uint8Array(32))),
+  ADMIN_PASSWORD: 'test-password-with-at-least-24-characters',
+  BOOKING_ENABLED: 'true', RESEND_API_KEY: 'test-only',
+  OWNER_EMAIL: 'owner@example.test', MAIL_FROM: 'Booking <booking@example.test>'
+};
+const input = { name: 'Max Mustermann', email: 'max@example.test', address: 'Teststraße 1, 12345 Testort', date: '2027-06-12', venue: 'Testsaal', service: 'Klassik mit 350 Ausdrucken; weitere 0,20 EUR je Ausdruck', timing: '12.–13.06.2027, Lieferung 10 Uhr, Abholung 10 Uhr', payment: 'Überweisung 7 Tage vor Veranstaltung', price: '319,50' };
+const req = (path, data, extra = {}) => new Request('https://booking.example.test' + path, { method: 'POST', headers: { Origin: 'https://booking.example.test', 'Content-Type': 'application/json', ...extra }, body: JSON.stringify(data) });
+const auth = { Authorization: 'Basic ' + btoa('admin:' + env.ADMIN_PASSWORD) };
+test('encrypted offers roundtrip; tampered, expired and overlong-validity offers fail', async () => {
+  const offer = makeOffer(input);
+  const token = await seal(offer, env);
+  assert.equal((await open(token, env)).price, 31950);
+  assert.ok(!token.includes(input.email));
+  await assert.rejects(open((token[0] === 'A' ? 'B' : 'A') + token.slice(1), env));
+  await assert.rejects(open(await seal({ ...offer, expires: Date.now() - 1 }, env), env));
+  await assert.rejects(open(await seal({ ...offer, expires: offer.created + 86400001 }, env), env));
+});
+test('admin, origin and input validation protect offer creation', async () => {
+  assert.equal((await worker.fetch(req('/api/create', input), env)).status, 401);
+  assert.equal((await worker.fetch(req('/api/create', input, { ...auth, Origin: 'https://evil.example' }), env)).status, 403);
+  assert.equal((await worker.fetch(req('/api/create', { ...input, price: '-1' }, auth), env)).status, 400);
+  assert.equal((await worker.fetch(req('/api/create', { ...input, email: 'bad\r\n@example.test' }, auth), env)).status, 400);
+  const created = await worker.fetch(req('/api/create', input, auth), env);
+  assert.equal(created.status, 200);
+  assert.match((await created.json()).link, /^https:\/\/booking.example.test\/buchen#/);
+});
+test('default configuration blocks booking and consent is required', async () => {
+  assert.equal((await worker.fetch(req('/api/book', {}), { ...env, BOOKING_ENABLED: 'false' })).status, 503);
+  assert.equal((await worker.fetch(req('/api/book', {}), env)).status, 400);
+});
+test('confirmation recipients, terms and idempotency stay deterministic across retries', async () => {
+  const token = await seal(makeOffer(input), env);
+  const originalFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url, options) => {
+    calls.push({ url, options });
+    return new Response(JSON.stringify({ id: 'test-email' }), { status: 200 });
+  };
+  try {
+    for (let i = 0; i < 2; i++) {
+      assert.equal((await worker.fetch(req('/api/book', { token, accepted: true }), env)).status, 200);
+    }
+    const body = JSON.parse(calls[0].options.body);
+    assert.deepEqual(body.to, [input.email]);
+    assert.deepEqual(body.bcc, [env.OWNER_EMAIL]);
+    assert.match(body.text, /319,50 EUR/);
+    assert.equal(body.attachments.length, 1);
+    assert.equal(calls[0].options.headers['Idempotency-Key'], calls[1].options.headers['Idempotency-Key']);
+    assert.equal(calls[0].options.body, calls[1].options.body);
+    globalThis.fetch = async () => new Response('{}', { status: 429 });
+    assert.equal((await worker.fetch(req('/api/book', { token, accepted: true }), env)).status, 502);
+  } finally { globalThis.fetch = originalFetch; }
+});
