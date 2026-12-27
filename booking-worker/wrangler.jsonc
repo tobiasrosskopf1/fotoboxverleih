@@ -1,0 +1,13 @@
+{
+  "name": "rosskopf-buchung",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "observability": { "enabled": false },
+  "vars": {
+    "BOOKING_ENABLED": "false",
+    "TEST_MODE": "true",
+    "OWNER_EMAIL": "info@fotoboxverleih-rosskopf.de",
+    "MAIL_FROM": "Fotoboxverleih Roßkopf <buchung@fotoboxverleih-rosskopf.de>"
+  }
+}
